@@ -77,7 +77,7 @@ window.WISHLIST = {
     {
       id: "nerdy-graphic-tees",
       name: "Nerdy Graphic Tees (giver's choice)",
-      category: "Clothing",
+      category: "Tees",
       image: "https://codeculture.store/cdn/shop/files/189_True_Navy.jpg?v=1792143476&width=800",
       description: "Coding jokes or geeky pop-culture designs are all great. Pick any of these, or something in the same spirit.",
       details: ["Size: Large", "Any color"],
@@ -85,6 +85,84 @@ window.WISHLIST = {
         { name: "Code Culture", price: "$34.95", note: "\"There's no place like 127.0.0.1\" tee", url: "https://codeculture.store/products/theres-no-place-like-127-0-0-1-premium-shirt" },
         { name: "SunFrog", price: "$24.00", note: "Another 127.0.0.1 tee", url: "https://www.sunfrog.com/product/no-place-like-127-0-0-1" },
         { name: "RIPT Apparel", price: "from $17.95", note: "Pick any design from the Nerd collection", url: "https://riptapparel.com/collection/nerd-graphic-tees/" }
+      ]
+    },
+    /* ---------- Tees (TeePublic: choose "Premium Tee", size L) ---------- */
+    {
+      id: "tee-star-trek-wars-logo",
+      name: "\"Star Trek\" in the Star Wars Logo Tee",
+      category: "Tees",
+      image: "https://images.teepublic.com/derived/production/designs/88854663_0/1773269274/i_p:c_191919,bnr_1,wmk,s_630,q_90.jpg",
+      description: "STAR TREK spelled out in the classic yellow Star Wars opening-crawl logo.",
+      details: ["Size: Large", "Style: Premium Tee"],
+      stores: [
+        { name: "TeePublic", note: "Pick “Premium Tee” and size L", url: "https://www.teepublic.com/t-shirt/88854663-star-trek-parody-wars-logo" }
+      ]
+    },
+    {
+      id: "tee-star-wars-tng-logo",
+      name: "\"Star Wars\" in the Star Trek: TNG Font Tee",
+      category: "Tees",
+      image: "https://images.teepublic.com/derived/production/designs/90360025_0/1775795678/i_p:c_191919,bnr_1,wmk,s_630,q_90.jpg",
+      description: "The reverse mashup: STAR WARS in the blue Star Trek: The Next Generation logo style, as a small chest print.",
+      details: ["Size: Large", "Style: Premium Tee"],
+      stores: [
+        { name: "TeePublic", note: "Pick “Premium Tee” and size L", url: "https://www.teepublic.com/t-shirt/90360025-star-wars-parody-trek-tng-logo" }
+      ]
+    },
+    {
+      id: "tee-x-wing-targeting",
+      name: "X-Wing Targeting Computer Tee",
+      category: "Tees",
+      image: "https://images.teepublic.com/derived/production/designs/34001070_0/1659995469/i_p:c_191919,bnr_1,s_630,q_90.jpg",
+      description: "The X-wing targeting computer display from the Death Star trench run.",
+      details: ["Size: Large", "Style: Premium Tee"],
+      stores: [
+        { name: "TeePublic", note: "Pick “Premium Tee” and size L", url: "https://www.teepublic.com/t-shirt/34001070-x-wing-targeting-computer" }
+      ]
+    },
+    {
+      id: "tee-explain-it",
+      name: "\"I Can Explain It to You, But I Can't Understand It for You\" Tee",
+      category: "Tees",
+      image: "https://images.teepublic.com/derived/production/designs/3485507_0/1541994237/i_p:c_191919,bnr_1,s_630,q_90.jpg",
+      description: "Science-nerd humor.",
+      details: ["Size: Large", "Style: Premium Tee"],
+      stores: [
+        { name: "TeePublic", note: "Pick “Premium Tee” and size L", url: "https://www.teepublic.com/t-shirt/3485507-funny-science-nerd-geek-i-can-explain-it-to-you-bu" }
+      ]
+    },
+    {
+      id: "tee-math-not-mathing",
+      name: "\"The Math Is Not Mathing\" Tee",
+      category: "Tees",
+      image: "https://images.teepublic.com/derived/production/designs/59643056_0/1713977461/i_p:c_191919,bnr_1,wmk,s_630,q_90.jpg",
+      description: "Geek humor for when the numbers don't add up.",
+      details: ["Size: Large", "Style: Premium Tee"],
+      stores: [
+        { name: "TeePublic", note: "Pick “Premium Tee” and size L", url: "https://www.teepublic.com/t-shirt/59643056-the-math-is-not-mathing" }
+      ]
+    },
+    {
+      id: "tee-math-funny",
+      name: "Math Funny Tee",
+      category: "Tees",
+      image: "https://images.teepublic.com/derived/production/designs/22741603_0/1624669017/i_p:c_191919,bnr_1,bps_fr,s_630,q_90.jpg",
+      description: "A math joke tee.",
+      details: ["Size: Large", "Style: Premium Tee"],
+      stores: [
+        { name: "TeePublic", note: "Pick “Premium Tee” and size L", url: "https://www.teepublic.com/t-shirt/22741603-math-funny" }
+      ]
+    },
+    {
+      id: "tee-element-of-surprise",
+      name: "\"The Element of Surprise\" Tee",
+      category: "Tees",
+      image: "https://images.teepublic.com/derived/production/designs/6993_1/1446148668/i_p:c_191919,bnr_1,s_630,q_90.jpg",
+      description: "Periodic-table pun.",
+      details: ["Size: Large", "Style: Premium Tee"],
+      stores: [
+        { name: "TeePublic", note: "Pick “Premium Tee” and size L", url: "https://www.teepublic.com/t-shirt/6993-the-element-of-surprise" }
       ]
     },
     {
