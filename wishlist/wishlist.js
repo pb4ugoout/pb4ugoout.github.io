@@ -155,7 +155,7 @@ window.WISHLIST = {
       id: "encanto-4k",
       name: "Encanto (4K Ultra HD)",
       category: "Movies",
-      emoji: "🦋",
+      image: "https://images.static-bluray.com/movies/covers/305105_front.jpg",
       description: "Physical 4K UHD disc, please (not digital-only). The 4K + Blu-ray + Digital combo is perfect.",
       details: ["Format: 4K UHD disc"],
       stores: [
@@ -169,7 +169,7 @@ window.WISHLIST = {
       id: "tron-1982-4k",
       name: "TRON (1982) (4K Ultra HD)",
       category: "Movies",
-      emoji: "💠",
+      image: "https://images.static-bluray.com/movies/covers/395712_front.jpg",
       description: "The original, newly restored in 4K. Released Sept 2025, also as a limited SteelBook.",
       details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
       stores: [
@@ -183,7 +183,7 @@ window.WISHLIST = {
       id: "tron-legacy-4k",
       name: "TRON: Legacy (4K Ultra HD)",
       category: "Movies",
-      emoji: "🏍️",
+      image: "https://images.static-bluray.com/movies/covers/354079_front.jpg",
       description: "The 2010 sequel on 4K UHD. Released Sept 2025, also as a limited SteelBook.",
       details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
       stores: [
@@ -197,7 +197,7 @@ window.WISHLIST = {
       id: "tron-ares-4k",
       name: "TRON: Ares (4K Ultra HD)",
       category: "Movies",
-      emoji: "🔴",
+      image: "https://images.static-bluray.com/movies/covers/401611_front.jpg",
       description: "The 2025 film on 4K UHD (released January 2026).",
       details: ["Format: 4K UHD disc"],
       stores: [
@@ -361,7 +361,7 @@ window.WISHLIST = {
       id: "twizzlers",
       name: "Twizzlers",
       category: "Treats",
-      emoji: "🍬",
+      image: "https://s7d1.scene7.com/is/image/hersheyprodcloud/0_34000_56002_8_701_56002_025_Item_Front?fmt=png-alpha&hei=600",
       description: "Classic Twizzlers twists. Always appreciated.",
       details: [],
       stores: [
