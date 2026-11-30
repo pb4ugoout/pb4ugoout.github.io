@@ -36,7 +36,7 @@ window.WISHLIST = {
       category: "Clothing",
       image: "https://prod8rsstorage.blob.core.windows.net/catalog/06815/302ALTS0/302ALTS0-1CAFE.jpg",
       description: "The classic Rainbow leather flip-flop with an extra mid-sole layer for more cushion and arch support. Style 302ALTS.",
-      details: ["Size: Men's X-Large (11–12)", "Style 302ALTS", "Color: any"],
+      details: ["Size: Men's X-Large (11–12)", "Color: Dark Brown", "Style 302ALTS"],
       stores: [
         { name: "Rainbow Sandals", price: "$79.00", note: "Official store, free shipping over $50", url: "https://www.rainbowsandals.com/product/302ALTS0" },
         { name: "Sports Basement", note: "Same sandal", url: "https://www.sportsbasement.com/products/premier-leather-double-layer" },
@@ -55,6 +55,21 @@ window.WISHLIST = {
         { name: "Old Navy", price: "$15.99", note: "Classic Fit Everyday Oxford (sale price)", url: "https://oldnavy.gap.com/browse/product.do?pid=689886022" },
         { name: "Gap", price: "$23.00", note: "Oxford Button-Down Shirt (sale price)", url: "https://www.gap.com/browse/product.do?pid=619568022" },
         { name: "American Eagle", price: "$32.97", note: "AE Standard Fit Oxford (sale price)", url: "https://www.ae.com/us/en/p/men/tops/shirts-flannels/ae-standard-fit-oxford-button-up-shirt/0153_3290_405" }
+      ]
+    },
+    {
+      id: "nerdy-graphic-tees",
+      name: "Nerdy Graphic Tees (giver's choice)",
+      category: "Clothing",
+      image: "https://cdn.shopify.com/s/files/1/0974/5157/3583/files/Proof_37784_T-Shirt_White_V2.webp?v=1790843941",
+      description: "Smart-home, coding, or geeky pop-culture designs are all great. Pick any of these, or something in the same spirit.",
+      details: ["Size: Large", "Any color"],
+      stores: [
+        { name: "Open Home Foundation", price: "$29.90", note: "Official Home Assistant logo tee", url: "https://store.openhomefoundation.org/products/home-assistant-minimal-logo-t-shirt-us" },
+        { name: "Open Home Foundation", price: "$29.90", note: "\"My Home Works With Home Assistant\" tee", url: "https://store.openhomefoundation.org/products/white-my-home-works-with-home-assistant-t-shirt-us" },
+        { name: "Code Culture", price: "$34.95", note: "\"There's no place like 127.0.0.1\" tee", url: "https://codeculture.store/products/theres-no-place-like-127-0-0-1-premium-shirt" },
+        { name: "SunFrog", price: "$24.00", note: "Another 127.0.0.1 tee", url: "https://www.sunfrog.com/product/no-place-like-127-0-0-1" },
+        { name: "RIPT Apparel", price: "from $17.95", note: "Pick any design from the Nerd collection", url: "https://riptapparel.com/collection/nerd-graphic-tees/" }
       ]
     },
     {
