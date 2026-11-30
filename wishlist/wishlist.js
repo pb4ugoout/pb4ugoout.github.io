@@ -383,6 +383,7 @@ window.WISHLIST = {
       id: "beam-splitter-cube",
       name: "Optical Glass Beam Splitter Cube (50mm, 50:50)",
       category: "Hobbies",
+      priority: "top",
       image: "https://m.media-amazon.com/images/I/41URYYgIPrL.jpg",
       description: "A clear glass cube prism that splits light 50/50, for an optics project. Please get this exact one; substitutes usually aren't the same.",
       details: ["50mm cube", "50:50 split, clear", "Exact item only"],
