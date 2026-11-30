@@ -3,7 +3,8 @@
   To add an item, copy one of the blocks below and edit it.
   - id: short unique slug. It is the key for the "claimed" status, so never
         change it once the item is live (changing it resets the claim).
-  - priority: "top" (really want), "high", "nice" (nice to have), or leave out.
+  - priority: leave out by default. "top" shows a "Top pick" ribbon; only use it
+              when specifically asked.
   - image: product photo URL. Or set emoji: "🧦" to show an emoji instead.
   - details: short facts. Anything starting "Size" is highlighted for shoppers.
   - stores: put the best option first. "price" is shown as-is; leave it out
@@ -96,6 +97,221 @@ window.WISHLIST = {
         { name: "Walmart", price: "~$17.98", note: "Exact item", url: "https://www.walmart.com/ip/2267691668" },
         { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Reebok+men%27s+lightweight+quarter+socks+12+pack+white" },
         { name: "Target", note: "Similar white quarter socks", url: "https://www.target.com/s?searchTerm=men%27s+white+quarter+socks+10-13" }
+      ]
+    },
+
+    /* ---------- Tech ---------- */
+    {
+      id: "anker-prime-160w",
+      name: "Anker Prime Charger (160W, 3 Ports, Smart Display)",
+      category: "Tech",
+      priority: "top",
+      image: "https://cdn.shopify.com/s/files/1/0493/9834/9974/files/A2687141_Rich_image_TD01_US_V1_9b15c0e4-305f-4302-b001-50d80a4941d5.png?v=1759128000",
+      description: "Tiny 3-port USB-C GaN charger with a little smart display. Powerful enough for a laptop plus a phone.",
+      details: ["Model A2687", "160W, 3× USB-C"],
+      stores: [
+        { name: "Anker", price: "$99.99", note: "Official store (sale price, normally $149.99)", url: "https://www.anker.com/products/a2687-anker-prime-charger-160w-3-ports-gan" },
+        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0F9NK4M7Q" },
+        { name: "Newegg", note: "Same charger", url: "https://www.newegg.com/p/359-00D8-002T2" }
+      ]
+    },
+    {
+      id: "anker-140w-4port",
+      name: "Anker Charger (140W, 4 Ports, Smart Display)",
+      category: "Tech",
+      image: "https://m.media-amazon.com/images/I/71TNYvW23mL.jpg",
+      description: "4-port GaN wall charger (3× USB-C + USB-A) with a color display showing live charging stats.",
+      details: ["Model A2697", "140W, 4 ports"],
+      stores: [
+        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0DFCH3C4W" },
+        { name: "Target", note: "Same charger", url: "https://www.target.com/p/anker-charger-140w-4-port-with-digital-display/-/A-94599925" },
+        { name: "Newegg", note: "Same charger", url: "https://www.newegg.com/anker-a2697-corded-electric-usb/p/16J-01W0-009B4" },
+        { name: "B&H Photo", note: "Same charger", url: "https://www.bhphotovideo.com/c/product/1907340-REG/anker_a2697j41_140w_4_port_usb_charger.html" }
+      ]
+    },
+
+    /* ---------- Movies (4K UHD physical copies) ---------- */
+    {
+      id: "encanto-4k",
+      name: "Encanto (4K Ultra HD)",
+      category: "Movies",
+      emoji: "🦋",
+      description: "Physical 4K UHD disc, please (not digital-only). The 4K + Blu-ray + Digital combo is perfect.",
+      details: ["Format: 4K UHD disc"],
+      stores: [
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Encanto+4K+Ultra+HD+Blu-ray" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Encanto+4K+Ultra+HD" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=encanto+4k" },
+        { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/encanto%204k" }
+      ]
+    },
+    {
+      id: "tron-1982-4k",
+      name: "TRON (1982) (4K Ultra HD)",
+      category: "Movies",
+      emoji: "💠",
+      description: "The original, newly restored in 4K. Released Sept 2025, also as a limited SteelBook.",
+      details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
+      stores: [
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Tron+1982+4K+Ultra+HD" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+1982+4K+Ultra+HD" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+4k" },
+        { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%204k" }
+      ]
+    },
+    {
+      id: "tron-legacy-4k",
+      name: "TRON: Legacy (4K Ultra HD)",
+      category: "Movies",
+      emoji: "🏍️",
+      description: "The 2010 sequel on 4K UHD. Released Sept 2025, also as a limited SteelBook.",
+      details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
+      stores: [
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Tron+Legacy+4K+Ultra+HD" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+Legacy+4K+Ultra+HD" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+legacy+4k" },
+        { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%20legacy%204k" }
+      ]
+    },
+    {
+      id: "tron-ares-4k",
+      name: "TRON: Ares (4K Ultra HD)",
+      category: "Movies",
+      emoji: "🔴",
+      description: "The 2025 film on 4K UHD (released January 2026).",
+      details: ["Format: 4K UHD disc"],
+      stores: [
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Tron+Ares+4K+Ultra+HD" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+Ares+4K+Ultra+HD" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+ares+4k" },
+        { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%20ares%204k" }
+      ]
+    },
+
+    /* ---------- LEGO ---------- */
+    {
+      id: "lego-10295",
+      name: "LEGO Icons Porsche 911 (10295)",
+      category: "LEGO",
+      image: "https://www.lego.com/cdn/cs/set/assets/blt2145af639db324fc/10295_prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
+      description: "1,458-piece Porsche 911 that builds as either the Turbo or the Targa.",
+      details: ["Set 10295"],
+      stores: [
+        { name: "LEGO", price: "$169.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/porsche-911-10295" },
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+10295+Porsche+911" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+10295" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+10295" }
+      ]
+    },
+    {
+      id: "lego-77984",
+      name: "LEGO Jurassic Park Jeep Wrangler (77984)",
+      category: "LEGO",
+      image: "https://www.lego.com/cdn/cs/set/assets/blt31bfdc5e1390b67b/blta3f06da64c7b7d72-77984_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
+      description: "1,924-piece adult build of the iconic Jurassic Park tour Jeep.",
+      details: ["Set 77984"],
+      stores: [
+        { name: "LEGO", price: "$199.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/jurassic-park-jeep-wrangler-77984" },
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+77984" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+77984" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+77984" }
+      ]
+    },
+    {
+      id: "lego-72306",
+      name: "LEGO PlayStation (72306)",
+      category: "LEGO",
+      image: "https://www.lego.com/cdn/cs/set/assets/blt59f8e9c961cb7e14/72306_Prod.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
+      description: "1,911-piece original PlayStation with controller, plus hidden Ape Escape and Gran Turismo dioramas.",
+      details: ["Set 72306"],
+      stores: [
+        { name: "LEGO", price: "$179.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/playstation-72306" },
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+72306+PlayStation" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+72306" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+72306" }
+      ]
+    },
+    {
+      id: "lego-76330",
+      name: "LEGO Batman Logo (76330)",
+      category: "LEGO",
+      image: "https://www.lego.com/cdn/cs/set/assets/bltff7d13b0a317c0a6/76330_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
+      description: "678-piece Batman logo display with two Batman minifigures (one golden) and an anniversary coin.",
+      details: ["Set 76330"],
+      stores: [
+        { name: "LEGO", price: "$79.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-logo-76330" },
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+76330" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76330" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76330" }
+      ]
+    },
+    {
+      id: "lego-76333",
+      name: "LEGO Batman & Robin Batmobile (76333)",
+      category: "LEGO",
+      image: "https://www.lego.com/cdn/cs/set/assets/blt6150ab8fa030acf8/76333_Prod_en-gb.png?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
+      description: "272-piece Batmobile from Batman & Robin, with a Clooney-era Batman minifigure.",
+      details: ["Set 76333"],
+      stores: [
+        { name: "LEGO", price: "$29.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-robin-batmobile-76333" },
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+76333" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76333" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76333" }
+      ]
+    },
+    {
+      id: "lego-minifig-cases",
+      name: "LEGO Minifigure Display Cases (Black or Red)",
+      category: "LEGO",
+      image: "https://www.lego.com/cdn/cs/set/assets/blt4a91b9019b5c6b16/5006152.png?fit=bounds&quality=80&width=800&height=800&dpr=1",
+      description: "Stackable cases to show off minifigures. Black or red only, please. Any size works, and more than one is welcome.",
+      details: ["Color: Black or Red"],
+      stores: [
+        { name: "LEGO", price: "$19.99", note: "Display Case 8, Black", url: "https://www.lego.com/en-us/product/display-case-8-black-5006152" },
+        { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Red", url: "https://www.lego.com/en-us/product/lego-mf-display-case-16-red-5004892" },
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+minifigure+display+case+black" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+minifigure+display+case" }
+      ]
+    },
+
+    /* ---------- Hobbies ---------- */
+    {
+      id: "book-nook-magic-academy",
+      name: "Book Nook Kit: Magic Academy (DIY Miniature)",
+      category: "Hobbies",
+      image: "https://m.media-amazon.com/images/I/81593a8md0L.jpg",
+      description: "A 3D wooden DIY book nook that slides between books on a shelf, showing a lit-up magic academy scene.",
+      details: ["Exact kit linked on Amazon"],
+      stores: [
+        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0F5GR8DR2" }
+      ]
+    },
+
+    /* ---------- Treats ---------- */
+    {
+      id: "mentos-fruit",
+      name: "Mentos (fruit flavors only)",
+      category: "Treats",
+      image: "https://m.media-amazon.com/images/I/51ZBhPQqvAL._SL500_.jpg",
+      description: "Chewy Mentos in fruit flavors: strawberry, rainbow fruit, etc. No mint!",
+      details: ["Fruit flavors only"],
+      stores: [
+        { name: "Amazon", note: "Example: strawberry rolls", url: "https://www.amazon.com/dp/B0FBZCQSMP" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=mentos+fruit" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=mentos+fruit" }
+      ]
+    },
+    {
+      id: "twizzlers",
+      name: "Twizzlers",
+      category: "Treats",
+      emoji: "🍬",
+      description: "Classic Twizzlers twists. Always appreciated.",
+      details: [],
+      stores: [
+        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Twizzlers+twists" },
+        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=twizzlers" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=twizzlers" }
       ]
     }
   ]
