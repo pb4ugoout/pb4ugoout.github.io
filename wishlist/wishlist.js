@@ -282,16 +282,16 @@ window.WISHLIST = {
     },
     {
       id: "lego-minifig-cases",
-      name: "LEGO Minifigure Display Cases (Black or Red)",
+      name: "LEGO Minifigure Display Case 16 (8 Wide, Black or Red)",
       category: "LEGO",
-      image: "https://www.lego.com/cdn/cs/set/assets/blt4a91b9019b5c6b16/5006152.png?fit=bounds&quality=80&width=800&height=800&dpr=1",
-      description: "Stackable cases to show off minifigures. Black or red only, please. Any size works, and more than one is welcome.",
-      details: ["Color: Black or Red"],
+      image: "https://www.lego.com/cdn/cs/set/assets/blt0ef22ec88af0aa54/5005375.jpg?fit=bounds&format=jpg&quality=80&width=800&height=800&dpr=1",
+      description: "The large 8-wide case that holds 16 minifigures in two rows of 8. Black or red only, please (not the smaller 4-wide \"Display Case 8\"). More than one is welcome.",
+      details: ["Size: Display Case 16 (8 wide)", "Color: Black or Red"],
       stores: [
-        { name: "LEGO", price: "$19.99", note: "Display Case 8, Black", url: "https://www.lego.com/en-us/product/display-case-8-black-5006152" },
-        { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Red", url: "https://www.lego.com/en-us/product/lego-mf-display-case-16-red-5004892" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+minifigure+display+case+black" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+minifigure+display+case" }
+        { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Black (5005375)", url: "https://www.lego.com/en-us/product/lego-minifigure-display-case-16-5005375" },
+        { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Red (5004892)", url: "https://www.lego.com/en-us/product/lego-mf-display-case-16-red-5004892" },
+        { name: "Amazon", note: "Search: Display Case 16, black or red", url: "https://www.amazon.com/s?k=LEGO+minifigure+display+case+16" },
+        { name: "Target", note: "Search: Display Case 16", url: "https://www.target.com/s?searchTerm=lego+minifigure+display+case+16" }
       ]
     },
 
