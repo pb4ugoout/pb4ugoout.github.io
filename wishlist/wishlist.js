@@ -320,6 +320,29 @@ window.WISHLIST = {
       ]
     },
 
+    {
+      id: "fnirsi-hs02b-kit",
+      name: "FNIRSI HS-02B 100W Micro Soldering Iron Kit",
+      category: "Hobbies",
+      image: "https://m.media-amazon.com/images/I/516C36HwZLL.jpg",
+      description: "A compact smart soldering iron kit with fast heat-up, for electronics projects. Please get the exact kit linked (there are similar HS-02 / HS-02B MAX versions).",
+      details: ["Model HS-02B (corded kit)", "Exact item only"],
+      stores: [
+        { name: "Amazon", price: "~$109.99", note: "Exact item", url: "https://www.amazon.com/dp/B0F8HGDHWW" }
+      ]
+    },
+    {
+      id: "fanttik-slim-v10-apex",
+      name: "Fanttik Slim V10 APEX Cordless Mini Vacuum",
+      category: "Tech",
+      image: "https://m.media-amazon.com/images/I/61Uo-lK1oJL.jpg",
+      description: "A slim 4-in-1 handheld vacuum with a digital display, for the car, desk and keyboards.",
+      details: ["Color: Black", "Model: Slim V10 APEX (not Fold V10)"],
+      stores: [
+        { name: "Amazon", price: "~$68.57", note: "Exact item (recent price)", url: "https://www.amazon.com/dp/B0DXVJ5Y39" }
+      ]
+    },
+
     /* ---------- Treats ---------- */
     {
       id: "mentos-fruit",
