@@ -172,6 +172,23 @@
   .store .price.search { font-weight: 500; font-size: 13px; color: var(--muted); }
   .store .arrow { color: var(--muted); transition: transform .18s ease; }
   .store:hover .arrow { transform: translateX(3px); color: var(--gold); }
+  /* Multi-design cards (e.g. graphic tees) */
+  .media.collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: #191919; }
+  .media.collage img { padding: 0; object-fit: cover; }
+  .stores > li { min-width: 0; }
+  .opt-row { display: flex; align-items: center; gap: 6px; }
+  .opt-row .store { flex: 1; min-width: 0; }
+  .opt-row .name { font-size: 14px; line-height: 1.3; display: block; }
+  .store .thumb { flex: none; width: 44px; height: 44px; border-radius: 9px; object-fit: cover; background: #191919; }
+  .mini {
+    flex: none; cursor: pointer; font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(95,196,143,.45);
+    background: var(--green-soft); color: #bff0d4; transition: all .18s ease;
+  }
+  .mini:hover { background: rgba(95,196,143,.25); color: #fff; }
+  .mini.done { border-color: var(--card-border); background: transparent; color: var(--muted); font-weight: 500; }
+  .mini:disabled { opacity: .5; cursor: progress; }
+  .opt-row.taken .store { opacity: .45; }
   .best { font-size: 10.5px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 1px; }
 
   .claim-row { border-top: 1px solid var(--card-border); padding: 12px 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -385,13 +402,24 @@
   const priceNum = (p) => { const m = String(p || "").replace(/,/g, "").match(/[\d.]+/); return m ? parseFloat(m[0]) : Infinity; };
   const priorityLabel = { top: "★ Top pick", high: "Really want", nice: "Nice to have" };
   const priorityOrder = { top: 0, high: 1, nice: 2 };
-  const items = data.items.map((it, i) => ({ ...it, id: it.id || "item-" + i }))
+  const items = data.items.map((it, i) => ({ ...it, id: it.id || "item-" + i, stores: it.stores || [] }))
     .sort((a, b) => (priorityOrder[a.priority] ?? 3) - (priorityOrder[b.priority] ?? 3));
   const byId = Object.fromEntries(items.map(i => [i.id, i]));
+
+  // Every claimable thing: a whole item, or one design (option) inside a multi-design item.
+  const claimNames = {}, claimIds = [];
+  for (const it of items) {
+    if (it.options) it.options.forEach(o => { claimNames[o.id] = `${o.name} (${it.name})`; claimIds.push(o.id); });
+    else if (!it.multiple) { claimNames[it.id] = it.name; claimIds.push(it.id); }
+  }
+  const isClaimed = (it) => it.options ? it.options.every(o => claims[o.id] === true) : claims[it.id] === true;
 
   function claimRow(item) {
     if (item.multiple) {
       return `<div class="claim-row"><span class="claim-hint" style="display:block">🍫 The more the merrier: no need to claim this one, everyone can buy some!</span></div>`;
+    }
+    if (item.options) {
+      return `<div class="claim-row"><span class="claim-hint" style="display:block">🎁 Each design is claimed on its own, so several people can each pick one.</span></div>`;
     }
     const claimed = claims[item.id] === true;
     if (showClaims && claimed) {
@@ -406,24 +434,56 @@
       <button class="claim-btn" data-claim="${esc(item.id)}">🎁 Mark as claimed</button></div>`;
   }
 
+  function optionRow(item, o) {
+    const taken = showClaims && claims[o.id] === true;
+    const btn = taken
+      ? `<button class="mini done" data-unclaim="${esc(o.id)}" title="Undo claim">✓ Claimed</button>`
+      : (!showClaims && mine[o.id])
+        ? `<button class="mini done" data-unclaim="${esc(o.id)}" title="Undo my claim">✓ Yours</button>`
+        : `<button class="mini" data-claim="${esc(o.id)}">🎁 Claim</button>`;
+    const pic = o.image
+      ? `<img class="thumb" src="${esc(o.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+      : logo(o.store);
+    return `<li class="opt-row${taken ? " taken" : ""}"><a class="store" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer"
+        data-claim-id="${esc(o.id)}" data-name="${esc(o.name)}" data-store-name="${esc(o.store)}" data-item="${esc(item.id)}">
+        ${pic}
+        <span class="meta"><span class="name">${esc(o.name)}</span>
+        <div class="note">${esc(o.store)}${o.note ? " · " + esc(o.note) : ""}</div></span>
+        ${o.price ? `<span class="price">${esc(o.price)}</span>` : ""}
+      </a>${btn}</li>`;
+  }
+
   function card(item, i) {
-    const priced = item.stores.filter(s => s.price);
-    const cheapest = Math.min(...priced.map(s => priceNum(s.price)));
-    const stores = item.stores.map((s, si) => {
-      const isBest = priced.length > 1 && priceNum(s.price) === cheapest;
-      return `<li><a class="store" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-item="${esc(item.id)}" data-store="${si}">
-        ${logo(s.name)}
-        <span class="meta"><span class="name">${esc(s.name)}${isBest ? '<span class="best">BEST PRICE</span>' : ""}</span>
-        ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}</span>
-        ${s.price ? `<span class="price">${esc(s.price)}</span>` : `<span class="price search">Check price</span>`}
-        <span class="arrow" aria-hidden="true">→</span></a></li>`;
-    }).join("");
+    let stores;
+    if (item.options) {
+      stores = item.options.map(o => optionRow(item, o)).join("");
+    } else {
+      const priced = item.stores.filter(s => s.price);
+      const cheapest = Math.min(...priced.map(s => priceNum(s.price)));
+      stores = item.stores.map(s => {
+        const isBest = priced.length > 1 && priceNum(s.price) === cheapest;
+        return `<li><a class="store" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"
+          data-claim-id="${item.multiple ? "" : esc(item.id)}" data-name="${esc(item.name)}" data-store-name="${esc(s.name)}" data-item="${esc(item.id)}">
+          ${logo(s.name)}
+          <span class="meta"><span class="name">${esc(s.name)}${isBest ? '<span class="best">BEST PRICE</span>' : ""}</span>
+          ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}</span>
+          ${s.price ? `<span class="price">${esc(s.price)}</span>` : `<span class="price search">Check price</span>`}
+          <span class="arrow" aria-hidden="true">→</span></a></li>`;
+      }).join("");
+    }
     const details = (item.details || []).map(d => `<li class="${/^size/i.test(d) ? "size" : ""}">${esc(d)}</li>`).join("");
     const pr = item.priority && priorityLabel[item.priority] ? `<span class="ribbon p-${item.priority}">${priorityLabel[item.priority]}</span>` : "";
-    const media = item.image
-      ? `<div class="media"><img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('emoji');this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'🎁'}))">`
-      : `<div class="media emoji"><span class="fallback">${esc(item.emoji || "🎁")}</span>`;
-    return `<article class="card${claims[item.id] ? " claimed" : ""}" style="${firstRender ? `animation-delay:${i * 70}ms` : "animation:none"}">
+    let media;
+    if (item.options) {
+      const pics = item.options.filter(o => o.image).slice(0, 4);
+      media = `<div class="media collage">${pics.map(o => `<img src="${esc(o.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join("")}`;
+    } else if (item.image) {
+      media = `<div class="media"><img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('emoji');this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'🎁'}))">`;
+    } else {
+      media = `<div class="media emoji"><span class="fallback">${esc(item.emoji || "🎁")}</span>`;
+    }
+    const label = item.options ? `Pick a design (${item.options.length})` : "Where to buy";
+    return `<article class="card${isClaimed(item) ? " claimed" : ""}" style="${firstRender ? `animation-delay:${i * 70}ms` : "animation:none"}">
       ${media}${pr}${item.category ? `<span class="cat">${esc(item.category)}</span>` : ""}
         <div class="stamp"><span>Claimed ✓</span></div>
       </div>
@@ -431,7 +491,7 @@
         <h2>${esc(item.name)}</h2>
         ${item.description ? `<p class="desc">${esc(item.description)}</p>` : ""}
         ${details ? `<ul class="details">${details}</ul>` : ""}
-        <div class="buy-label">Where to buy</div>
+        <div class="buy-label">${label}</div>
         <ul class="stores">${stores}</ul>
       </div>
       ${claimRow(item)}
@@ -444,7 +504,7 @@
     const shown = items.filter(i => active === "All" || i.category === active);
     $("grid").innerHTML = shown.map(card).join("");
     firstRender = false;
-    const left = shown.filter(i => !claims[i.id]).length;
+    const left = shown.filter(i => !isClaimed(i)).length;
     $("count").textContent = showClaims
       ? `${left} of ${shown.length} still available`
       : `${shown.length} ${shown.length === 1 ? "gift" : "gifts"}`;
@@ -460,24 +520,21 @@
   }
 
   /* ---------- Store-link prompt ---------- */
-  let pending = null;   // { item, url }
-  function openModal(item, storeIdx) {
-    const s = item.stores[storeIdx];
-    pending = { item, url: s.url };
+  let pending = null;   // { id, name, storeName, url, item }
+  function openModal(t) {
+    pending = t;
     $("m-title").textContent = "Buying this one?";
-    $("m-text").textContent = `You're heading to ${s.name} for the ${item.name}. If you're going to buy it, mark it as claimed so nobody else gets the same thing. It stays a surprise: claims are hidden from the list owner.`;
-    $("m-sizes").innerHTML = (item.details || []).filter(d => /^(size|color)/i.test(d)).map(d => `<li>${esc(d)}</li>`).join("");
-    $("m-warn").classList.toggle("show", claims[item.id] === true);
-    $("m-claim").style.display = claims[item.id] === true ? "none" : "";
+    $("m-text").textContent = `You're heading to ${t.storeName} for the ${t.name}. If you're going to buy it, mark it as claimed so nobody else gets the same thing. It stays a surprise: claims are hidden from the list owner.`;
+    $("m-sizes").innerHTML = (t.item.details || []).filter(d => /^(size|color|style)/i.test(d)).map(d => `<li>${esc(d)}</li>`).join("");
+    const setState = (c) => {
+      $("m-warn").classList.toggle("show", c === true);
+      $("m-claim").style.display = c === true ? "none" : "";
+    };
+    setState(claims[t.id]);
     $("modal").classList.add("open"); document.body.classList.add("modal-open");
-    $(claims[item.id] === true ? "m-go" : "m-claim").focus();
+    $(claims[t.id] === true ? "m-go" : "m-claim").focus();
     // Refresh status in case someone claimed it since the page loaded.
-    fetchClaim(item.id).then(c => {
-      if (pending && pending.item === item) {
-        $("m-warn").classList.toggle("show", c === true);
-        $("m-claim").style.display = c === true ? "none" : "";
-      }
-    });
+    fetchClaim(t.id).then(c => { if (pending === t) setState(c); });
   }
   function closeModal() { $("modal").classList.remove("open"); document.body.classList.remove("modal-open"); pending = null; }
   function go(url) { const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url; }
@@ -485,9 +542,9 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("a.store");
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
-      if (byId[a.dataset.item].multiple) return; // no claiming needed; open link normally
+      if (!a.dataset.claimId) return; // "more the merrier" item: open link normally
       e.preventDefault();
-      openModal(byId[a.dataset.item], +a.dataset.store);
+      openModal({ id: a.dataset.claimId, name: a.dataset.name, storeName: a.dataset.storeName, url: a.href, item: byId[a.dataset.item] });
     }
   });
   $("m-cancel").addEventListener("click", closeModal);
@@ -497,9 +554,9 @@
   $("m-claim").addEventListener("click", () => {
     const p = pending; closeModal();
     go(p.url); // open first (synchronously) so popup blockers allow it
-    setClaim(p.item.id, true)
+    setClaim(p.id, true)
       .then(() => { render(); toast("Claimed! Thanks, others will know it's taken. 🎄"); })
-      .catch(() => toast("Couldn't save the claim. Please use “Mark as claimed” on the card later."));
+      .catch(() => toast("Couldn't save the claim. Please use the claim button on the card later."));
   });
 
   /* ---------- Card claim buttons ---------- */
@@ -507,12 +564,12 @@
     const c = e.target.closest("[data-claim]"), u = e.target.closest("[data-unclaim]");
     if (!c && !u) return;
     const id = (c || u).dataset.claim || (c || u).dataset.unclaim;
-    const item = byId[id];
+    const name = claimNames[id] || "this gift";
     if (c) {
       const cur = await fetchClaim(id);
       if (cur === true && !confirm("Someone already claimed this gift. Claim it anyway?")) { render(); return; }
-      if (!confirm(`Mark "${item.name}" as claimed?\n\nOnly do this if you're buying it.`)) return;
-    } else if (!confirm(`Undo the claim on "${item.name}"?\n\nOnly do this if you claimed it and aren't buying it after all.`)) return;
+      if (!confirm(`Mark "${name}" as claimed?\n\nOnly do this if you're buying it.`)) return;
+    } else if (!confirm(`Undo the claim on "${name}"?\n\nOnly do this if you claimed it and aren't buying it after all.`)) return;
     (c || u).disabled = true;
     try {
       await setClaim(id, !!c);
@@ -522,7 +579,7 @@
   });
 
   render();
-  Promise.all(items.filter(i => !i.multiple).map(i => fetchClaim(i.id))).then(render);
+  Promise.all(claimIds.map(fetchClaim)).then(render);
 
   /* ---------- Snow ---------- */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
