@@ -108,15 +108,16 @@ window.WISHLIST = {
     },
     {
       id: "white-quarter-socks",
-      name: "Reebok Essentials Lightweight Quarter Socks (12-Pack, White)",
+      name: "Comfy Name-Brand Quarter Socks (White or Black)",
       category: "Clothing",
-      emoji: "🧦",
-      description: "Plain white quarter-length socks. A 12-pack goes a long way.",
-      details: ["Size: Large (sock size 10–13)", "Color: White", "Quarter length"],
+      image: "https://underarmour.scene7.com/is/image/Underarmour/1386318-100_PACK_SL?rp=standard-0pad%7CcartFullDesktop&qlt=85&bgc=f0f0f0&wid=600&hei=750",
+      description: "Any comfy, name-brand quarter-length sock multipack works: Under Armour, adidas, Hanes, Nike, Reebok and so on. Here are a couple of good picks.",
+      details: ["Size: Large (men's shoe 10–12)", "Color: White or Black", "Quarter length"],
       stores: [
-        { name: "Walmart", price: "~$17.98", note: "Exact item", url: "https://www.walmart.com/ip/2267691668" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Reebok+men%27s+lightweight+quarter+socks+12+pack+white" },
-        { name: "Target", note: "Similar white quarter socks", url: "https://www.target.com/s?searchTerm=men%27s+white+quarter+socks+10-13" }
+        { name: "Under Armour", price: "$22.00", note: "UA Training Cotton 6-pack (extra 30% off with code CYBER)", url: "https://www.underarmour.com/en-us/p/ua_training_cotton_unisex_6-pack_quarter_socks/1386318.html" },
+        { name: "adidas", price: "~$26", note: "Athletic Cushioned 6-pack", url: "https://www.adidas.com/us/athletic-cushioned-quarter-socks-6-pairs/IU9317.html" },
+        { name: "Amazon", note: "Search: name-brand quarter socks", url: "https://www.amazon.com/s?k=men%27s+cushioned+quarter+socks+6+pack+under+armour+adidas+hanes" },
+        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=men%27s+quarter+socks+6+pack" }
       ]
     },
 
