@@ -78,12 +78,10 @@ window.WISHLIST = {
       id: "nerdy-graphic-tees",
       name: "Nerdy Graphic Tees (giver's choice)",
       category: "Clothing",
-      image: "https://cdn.shopify.com/s/files/1/0974/5157/3583/files/Proof_37784_T-Shirt_White_V2.webp?v=1790843941",
-      description: "Smart-home, coding, or geeky pop-culture designs are all great. Pick any of these, or something in the same spirit.",
+      image: "https://codeculture.store/cdn/shop/files/189_True_Navy.jpg?v=1792143476&width=800",
+      description: "Coding jokes or geeky pop-culture designs are all great. Pick any of these, or something in the same spirit.",
       details: ["Size: Large", "Any color"],
       stores: [
-        { name: "Open Home Foundation", price: "$29.90", note: "Official Home Assistant logo tee", url: "https://store.openhomefoundation.org/products/home-assistant-minimal-logo-t-shirt-us" },
-        { name: "Open Home Foundation", price: "$29.90", note: "\"My Home Works With Home Assistant\" tee", url: "https://store.openhomefoundation.org/products/white-my-home-works-with-home-assistant-t-shirt-us" },
         { name: "Code Culture", price: "$34.95", note: "\"There's no place like 127.0.0.1\" tee", url: "https://codeculture.store/products/theres-no-place-like-127-0-0-1-premium-shirt" },
         { name: "SunFrog", price: "$24.00", note: "Another 127.0.0.1 tee", url: "https://www.sunfrog.com/product/no-place-like-127-0-0-1" },
         { name: "RIPT Apparel", price: "from $17.95", note: "Pick any design from the Nerd collection", url: "https://riptapparel.com/collection/nerd-graphic-tees/" }
