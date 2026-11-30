@@ -5,6 +5,7 @@
         change it once the item is live (changing it resets the claim).
   - priority: leave out by default. "top" shows a "Top pick" ribbon; only use it
               when specifically asked.
+  - multiple: true = "the more the merrier" item; claiming is turned off for it.
   - image: product photo URL. Or set emoji: "🧦" to show an emoji instead.
   - details: short facts. Anything starting "Size" is highlighted for shoppers.
   - stores: put the best option first. "price" is shown as-is; leave it out
@@ -16,6 +17,21 @@ window.WISHLIST = {
   updated: "2026-11-30",
   claimNamespace: "ghostlytech-xmas-2026",
   items: [
+    {
+      id: "amedei-porcelana",
+      name: "Amedei Porcelana 70% Dark Chocolate",
+      category: "Treats",
+      priority: "top",
+      multiple: true,
+      image: "https://m.media-amazon.com/images/I/81fujh+RaoL.jpg",
+      description: "My favorite chocolate, a rare single-origin Venezuelan bar from Tuscany. I'd rather have a few bars of this than anything else on the list, so more is better!",
+      details: ["50g (1.75 oz) bars", "More than one is welcome"],
+      stores: [
+        { name: "Chocosphere", price: "$21.99", note: "Single bar, US seller", url: "https://www.chocosphere.com/products/amedei-porcelana-70-percent-single-origin-bittersweet-dark-chocolate-bar-50g" },
+        { name: "Bar & Cocoa", price: "$22.00", note: "Single bar, US seller", url: "https://barandcocoa.com/products/amedei-porcelana-70" },
+        { name: "Amazon", price: "~$39.99", note: "2-pack (exact item)", url: "https://www.amazon.com/dp/B00BG2HNS8" }
+      ]
+    },
     {
       id: "hyperpixel-round",
       name: "Pimoroni HyperPixel 2.1 Round (Touch)",

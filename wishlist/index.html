@@ -387,6 +387,9 @@
   const byId = Object.fromEntries(items.map(i => [i.id, i]));
 
   function claimRow(item) {
+    if (item.multiple) {
+      return `<div class="claim-row"><span class="claim-hint" style="display:block">🍫 The more the merrier: no need to claim this one, everyone can buy some!</span></div>`;
+    }
     const claimed = claims[item.id] === true;
     if (showClaims && claimed) {
       return `<div class="claim-row"><span class="claim-hint">Someone's got this one 🎉</span>
@@ -479,6 +482,7 @@
   document.addEventListener("click", e => {
     const a = e.target.closest("a.store");
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+      if (byId[a.dataset.item].multiple) return; // no claiming needed; open link normally
       e.preventDefault();
       openModal(byId[a.dataset.item], +a.dataset.store);
     }
@@ -515,7 +519,7 @@
   });
 
   render();
-  Promise.all(items.map(i => fetchClaim(i.id))).then(render);
+  Promise.all(items.filter(i => !i.multiple).map(i => fetchClaim(i.id))).then(render);
 
   /* ---------- Snow ---------- */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
