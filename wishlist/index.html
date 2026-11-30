@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Wish List</title>
+<meta name="description" content="A Christmas wish list, with a few places to buy each gift.">
+<meta property="og:title" content="Christmas Wish List">
+<meta property="og:description" content="A few things I'd love this year, with links to buy them.">
+<meta name="theme-color" content="#0b1a17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #07120f;
+    --bg-1: #0b1f1a;
+    --card: rgba(255, 255, 255, 0.045);
+    --card-border: rgba(255, 255, 255, 0.09);
+    --card-hover: rgba(255, 255, 255, 0.08);
+    --text: #f3efe6;
+    --muted: #a9b8b2;
+    --gold: #e8c170;
+    --gold-soft: rgba(232, 193, 112, 0.14);
+    --red: #e0524a;
+    --red-soft: rgba(224, 82, 74, 0.16);
+    --green: #5fc48f;
+    --green-soft: rgba(95, 196, 143, 0.14);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.5;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(224, 82, 74, 0.18), transparent 60%),
+      radial-gradient(900px 600px at 95% 10%, rgba(232, 193, 112, 0.12), transparent 60%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-0) 70%);
+    background-color: var(--bg-0);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  body.modal-open { overflow: hidden; }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  button { font: inherit; }
+
+  /* Header */
+  header { padding: 72px 0 40px; text-align: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold);
+    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid rgba(232, 193, 112, 0.25);
+  }
+  h1 {
+    font-family: Fraunces, Georgia, serif; font-weight: 700;
+    font-size: clamp(40px, 8vw, 84px); line-height: 1.02; letter-spacing: -0.02em;
+    margin: 20px 0 16px;
+    background: linear-gradient(180deg, #fff 30%, #f2d9a4);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h1 .accent { background: linear-gradient(90deg, var(--red), #f07b6a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .subtitle { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+
+  .countdown { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .cd-box {
+    min-width: 84px; padding: 14px 10px 10px; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--card-border);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .cd-num { font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cd-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 6px; }
+  .cd-done { font-family: Fraunces, Georgia, serif; font-size: 28px; color: var(--gold); }
+
+  /* Toolbar */
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0 24px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 14px; font-weight: 500; color: var(--muted);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    background: transparent; border: 1px solid var(--card-border);
+    transition: all .2s ease;
+  }
+  .chip:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg-0); border-color: var(--text); }
+  .tools-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .count { color: var(--muted); font-size: 14px; }
+  .reveal {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    padding: 7px 14px; border-radius: 999px; background: transparent;
+    border: 1px dashed rgba(232,193,112,.35); transition: all .2s ease;
+  }
+  .reveal:hover { color: var(--gold); border-color: var(--gold); }
+  .reveal[aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); border-style: solid; }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; padding-bottom: 40px; }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    border-radius: var(--radius); overflow: hidden;
+    background: var(--card); border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease, opacity .25s ease;
+    animation: rise .6s ease both;
+  }
+  .card:hover { transform: translateY(-4px); background: var(--card-hover); border-color: rgba(232,193,112,.35); box-shadow: 0 20px 50px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(232,193,112,.08); }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .media { position: relative; aspect-ratio: 4 / 3; background: #fbfaf7; display: grid; place-items: center; overflow: hidden; }
+  .media img { width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: transform .4s ease, filter .3s ease; }
+  .card:hover .media img { transform: scale(1.04); }
+  .media .fallback { font-size: 96px; line-height: 1; }
+  .media.emoji { background: radial-gradient(circle at 50% 40%, #fff 0%, #f1ece2 70%); }
+  .ribbon {
+    position: absolute; top: 14px; left: 14px;
+    font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    padding: 5px 11px; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  }
+  .p-top  { background: var(--red); color: #fff; }
+  .p-high { background: var(--gold); color: #2a1d05; }
+  .p-nice { background: #1f3b33; color: #cfe9dc; }
+  .cat { position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 999px; background: rgba(7,18,15,.75); color: #e9efe9; backdrop-filter: blur(4px); }
+
+  /* Claimed state (only shown when the visitor reveals claims) */
+  .stamp {
+    position: absolute; inset: 0; display: none; place-items: center;
+    background: rgba(7, 18, 15, .55); backdrop-filter: blur(1px);
+  }
+  .stamp span {
+    font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 26px;
+    color: #fff; padding: 10px 22px; border-radius: 14px;
+    background: linear-gradient(135deg, #2f8a5c, #1f6b45);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35); transform: rotate(-6deg);
+    border: 2px dashed rgba(255,255,255,.55);
+  }
+  .show-claims .card.claimed .stamp { display: grid; }
+  .show-claims .card.claimed { opacity: .72; }
+  .show-claims .card.claimed:hover { opacity: 1; }
+
+  .body { padding: 20px 20px 8px; flex: 1; display: flex; flex-direction: column; }
+  .body h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.25; margin: 0 0 8px; }
+  .desc { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  .details { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .details li { font-size: 12.5px; padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.06); color: #d8e2dd; }
+  .details li.size { background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+
+  .buy-label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-weight: 600; margin: auto 0 8px; }
+  .stores { list-style: none; margin: 0; padding: 0 0 12px; display: grid; gap: 6px; }
+  .store {
+    display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text);
+    padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.035);
+    border: 1px solid transparent; transition: all .18s ease;
+  }
+  .store:hover, .store:focus-visible { background: rgba(255,255,255,.08); border-color: rgba(232,193,112,.35); outline: none; }
+  .store .logo {
+    flex: none; width: 34px; height: 34px; border-radius: 9px;
+    display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff;
+  }
+  .store .meta { flex: 1; min-width: 0; }
+  .store .name { font-weight: 600; font-size: 14.5px; }
+  .store .note { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .store .price { font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .store .price.search { font-weight: 500; font-size: 13px; color: var(--muted); }
+  .store .arrow { color: var(--muted); transition: transform .18s ease; }
+  .store:hover .arrow { transform: translateX(3px); color: var(--gold); }
+  .best { font-size: 10.5px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 1px; }
+
+  .claim-row { border-top: 1px solid var(--card-border); padding: 12px 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .claim-hint { font-size: 12.5px; color: var(--muted); }
+  .claim-btn {
+    flex: none; cursor: pointer; font-size: 13.5px; font-weight: 600;
+    padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(95,196,143,.45);
+    background: var(--green-soft); color: #bff0d4; transition: all .18s ease;
+  }
+  .claim-btn:hover { background: rgba(95,196,143,.25); color: #fff; }
+  .claim-btn.undo { border-color: var(--card-border); background: transparent; color: var(--muted); font-weight: 500; }
+  .claim-btn.undo:hover { color: var(--text); border-color: rgba(255,255,255,.3); }
+  .claim-btn:disabled { opacity: .5; cursor: progress; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(3, 8, 7, .7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .modal-bg.open { display: flex; animation: fade .2s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    width: 100%; max-width: 440px; border-radius: 22px; padding: 26px 24px 22px;
+    background: linear-gradient(180deg, #14302a, #0d211c); border: 1px solid rgba(232,193,112,.25);
+    box-shadow: 0 30px 80px rgba(0,0,0,.55); animation: pop .25s ease;
+  }
+  @keyframes pop { from { transform: translateY(12px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+  .modal .icon { font-size: 34px; line-height: 1; }
+  .modal h3 { font-family: Fraunces, Georgia, serif; font-size: 23px; line-height: 1.2; margin: 12px 0 8px; }
+  .modal p { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+  .modal .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; padding: 0; list-style: none; }
+  .modal .sizes li { font-size: 12.5px; padding: 4px 10px; border-radius: 8px; background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+  .modal .warn { display: none; font-size: 14px; color: #ffcfa8; background: rgba(224,130,74,.14); border: 1px solid rgba(224,130,74,.35); padding: 10px 12px; border-radius: 12px; margin: 0 0 12px; }
+  .modal .warn.show { display: block; }
+  .modal .actions { display: grid; gap: 8px; margin-top: 16px; }
+  .btn { cursor: pointer; border-radius: 12px; padding: 12px 16px; font-weight: 600; font-size: 15px; border: 1px solid transparent; transition: all .18s ease; }
+  .btn-primary { background: var(--gold); color: #241803; }
+  .btn-primary:hover { background: #f2d08b; }
+  .btn-secondary { background: rgba(255,255,255,.06); color: var(--text); border-color: var(--card-border); }
+  .btn-secondary:hover { background: rgba(255,255,255,.1); }
+  .btn-link { background: none; color: var(--muted); font-weight: 500; font-size: 14px; padding: 8px; }
+  .btn-link:hover { color: var(--text); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 20px);
+    max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px;
+    background: #f3efe6; color: #0b1a17; font-weight: 500; font-size: 14.5px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: all .25s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 48px; }
+  footer .lights { font-size: 20px; letter-spacing: 6px; margin-bottom: 10px; }
+
+  @media (max-width: 420px) {
+    .grid { grid-template-columns: 1fr; }
+    header { padding-top: 48px; }
+    .cd-box { min-width: 68px; }
+    .cd-num { font-size: 28px; }
+    .claim-hint { display: none; }
+    .claim-row { justify-content: flex-end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card:hover, .media img, .modal, .modal-bg.open { animation: none; transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">🎄 Christmas <span id="year"></span></span>
+    <h1 id="title">Christmas <span class="accent">Wish List</span></h1>
+    <p class="subtitle" id="subtitle"></p>
+    <div class="countdown" id="countdown" aria-live="polite"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="tools-right">
+      <button class="reveal" id="reveal" aria-pressed="false" title="Claimed gifts stay hidden until you turn this on, so the list owner doesn't see spoilers.">🎁 <span>Show claimed gifts</span></button>
+      <div class="count" id="count"></div>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <div class="lights" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
+    <div id="updated"></div>
+    <div>Prices are approximate and may change. Thank you, and Merry Christmas!</div>
+  </footer>
+</div>
+
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal">
+    <div class="icon">🎅</div>
+    <h3 id="m-title">Buying this one?</h3>
+    <p id="m-text"></p>
+    <ul class="sizes" id="m-sizes"></ul>
+    <div class="warn" id="m-warn">Heads up: someone has already claimed this gift. You can still take a look.</div>
+    <div class="actions">
+      <button class="btn btn-primary" id="m-claim">Yes, I'm buying it: claim it &amp; go</button>
+      <button class="btn btn-secondary" id="m-go">Just looking, take me to the store</button>
+      <button class="btn btn-link" id="m-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="wishlist.js"></script>
+<script>
+(function () {
+  const data = window.WISHLIST || { items: [] };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  const now = new Date();
+  const xmasYear = (now.getMonth() === 11 && now.getDate() > 25) ? now.getFullYear() + 1 : now.getFullYear();
+  $("year").textContent = xmasYear;
+  if (data.subtitle) $("subtitle").textContent = data.subtitle;
+  if (data.updated) {
+    const d = new Date(data.updated + "T12:00:00");
+    $("updated").textContent = "Last updated " + d.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+  }
+
+  /* ---------- Countdown ---------- */
+  function tick() {
+    const target = new Date(xmasYear, 11, 25, 0, 0, 0);
+    const diff = target - new Date();
+    const el = $("countdown");
+    if (diff <= 0) { el.innerHTML = '<div class="cd-done">Merry Christmas! 🎁</div>'; return; }
+    const parts = [
+      ["Days", Math.floor(diff / 864e5)],
+      ["Hours", Math.floor(diff / 36e5) % 24],
+      ["Minutes", Math.floor(diff / 6e4) % 60],
+      ["Seconds", Math.floor(diff / 1e3) % 60]
+    ];
+    el.innerHTML = parts.map(([l, n]) => `<div class="cd-box"><div class="cd-num">${String(n).padStart(2, "0")}</div><div class="cd-label">${l}</div></div>`).join("");
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---------- Claims ----------
+     Shared claim status is kept in two public counters per item on a free,
+     no-signup counter service: "<id>-c" (claims) and "<id>-u" (un-claims).
+     An item is claimed when claims > un-claims. No personal data is sent. */
+  const API = "https://abacus.jasoncameron.dev";
+  const NS = encodeURIComponent(data.claimNamespace || "ghostlytech-xmas");
+  const claims = {};                       // id -> true/false (null = unknown)
+  const mine = store.get("wl-mine", {});   // ids this browser claimed
+  async function counter(action, key) {
+    const r = await fetch(`${API}/${action}/${NS}/${encodeURIComponent(key)}`, { cache: "no-store" });
+    if (r.status === 404) return 0;
+    if (!r.ok) throw new Error("claim service " + r.status);
+    const j = await r.json();
+    return typeof j.value === "number" ? j.value : 0;
+  }
+  async function fetchClaim(id) {
+    try {
+      const [c, u] = await Promise.all([counter("get", id + "-c"), counter("get", id + "-u")]);
+      claims[id] = c > u;
+    } catch { claims[id] = null; }
+    return claims[id];
+  }
+  async function setClaim(id, on) {
+    await counter("hit", id + (on ? "-c" : "-u"));
+    claims[id] = on;
+    if (on) mine[id] = true; else delete mine[id];
+    store.set("wl-mine", mine);
+  }
+
+  /* ---------- Spoiler shield ---------- */
+  let showClaims = store.get("wl-show-claims", false);
+  function applyReveal() {
+    document.body.classList.toggle("show-claims", showClaims);
+    $("reveal").setAttribute("aria-pressed", String(showClaims));
+    $("reveal").querySelector("span").textContent = showClaims ? "Showing claimed gifts" : "Show claimed gifts";
+  }
+  $("reveal").addEventListener("click", () => {
+    if (!showClaims && !confirm("Shopping from this list? This shows which gifts are already claimed.\n\n(If this is your own list, no peeking!)")) return;
+    showClaims = !showClaims; store.set("wl-show-claims", showClaims); applyReveal(); render();
+  });
+  applyReveal();
+
+  /* ---------- Rendering ---------- */
+  const brand = {
+    amazon: ["#ff9900", "a"], walmart: ["#0071dc", "W"], target: ["#cc0000", "◎"],
+    pimoroni: ["#d6006e", "P"], "pishop.us": ["#c51a4a", "π"], newegg: ["#f7a51c", "N"],
+    "best buy": ["#0046be", "B"], ebay: ["#e53238", "e"], adafruit: ["#000000", "A"],
+    "old navy": ["#003764", "ON"], gap: ["#002554", "GAP"], "american eagle": ["#0b2240", "AE"],
+    rainbow: ["#7a4a2a", "R"], zappos: ["#003953", "Z"], "sports basement": ["#c8102e", "SB"],
+    kohl: ["#5c0632", "K"], "open home": ["#18bcf2", "HA"]
+  };
+  function logo(name) {
+    const key = Object.keys(brand).find(k => name.toLowerCase().includes(k));
+    const [bg, ch] = key ? brand[key] : ["#355b50", name.trim().charAt(0).toUpperCase()];
+    const fs = ch.length > 2 ? "10px" : ch.length > 1 ? "12px" : "14px";
+    return `<span class="logo" style="background:${bg};font-size:${fs}">${esc(ch)}</span>`;
+  }
+  const priceNum = (p) => { const m = String(p || "").replace(/,/g, "").match(/[\d.]+/); return m ? parseFloat(m[0]) : Infinity; };
+  const priorityLabel = { top: "★ Top pick", high: "Really want", nice: "Nice to have" };
+  const priorityOrder = { top: 0, high: 1, nice: 2 };
+  const items = data.items.map((it, i) => ({ ...it, id: it.id || "item-" + i }))
+    .sort((a, b) => (priorityOrder[a.priority] ?? 3) - (priorityOrder[b.priority] ?? 3));
+  const byId = Object.fromEntries(items.map(i => [i.id, i]));
+
+  function claimRow(item) {
+    const claimed = claims[item.id] === true;
+    if (showClaims && claimed) {
+      return `<div class="claim-row"><span class="claim-hint">Someone's got this one 🎉</span>
+        <button class="claim-btn undo" data-unclaim="${esc(item.id)}">Undo claim</button></div>`;
+    }
+    if (!showClaims && mine[item.id]) {
+      return `<div class="claim-row"><span class="claim-hint">You claimed this one ✓</span>
+        <button class="claim-btn undo" data-unclaim="${esc(item.id)}">Undo my claim</button></div>`;
+    }
+    return `<div class="claim-row"><span class="claim-hint">Bought it? Let others know.</span>
+      <button class="claim-btn" data-claim="${esc(item.id)}">🎁 Mark as claimed</button></div>`;
+  }
+
+  function card(item, i) {
+    const priced = item.stores.filter(s => s.price);
+    const cheapest = Math.min(...priced.map(s => priceNum(s.price)));
+    const stores = item.stores.map((s, si) => {
+      const isBest = priced.length > 1 && priceNum(s.price) === cheapest;
+      return `<li><a class="store" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-item="${esc(item.id)}" data-store="${si}">
+        ${logo(s.name)}
+        <span class="meta"><span class="name">${esc(s.name)}${isBest ? '<span class="best">BEST PRICE</span>' : ""}</span>
+        ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}</span>
+        ${s.price ? `<span class="price">${esc(s.price)}</span>` : `<span class="price search">Check price</span>`}
+        <span class="arrow" aria-hidden="true">→</span></a></li>`;
+    }).join("");
+    const details = (item.details || []).map(d => `<li class="${/^size/i.test(d) ? "size" : ""}">${esc(d)}</li>`).join("");
+    const pr = item.priority && priorityLabel[item.priority] ? `<span class="ribbon p-${item.priority}">${priorityLabel[item.priority]}</span>` : "";
+    const media = item.image
+      ? `<div class="media"><img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('emoji');this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'🎁'}))">`
+      : `<div class="media emoji"><span class="fallback">${esc(item.emoji || "🎁")}</span>`;
+    return `<article class="card${claims[item.id] ? " claimed" : ""}" style="animation-delay:${i * 70}ms">
+      ${media}${pr}${item.category ? `<span class="cat">${esc(item.category)}</span>` : ""}
+        <div class="stamp"><span>Claimed ✓</span></div>
+      </div>
+      <div class="body">
+        <h2>${esc(item.name)}</h2>
+        ${item.description ? `<p class="desc">${esc(item.description)}</p>` : ""}
+        ${details ? `<ul class="details">${details}</ul>` : ""}
+        <div class="buy-label">Where to buy</div>
+        <ul class="stores">${stores}</ul>
+      </div>
+      ${claimRow(item)}
+    </article>`;
+  }
+
+  const cats = ["All", ...new Set(items.map(i => i.category).filter(Boolean))];
+  let active = "All";
+  function render() {
+    const shown = items.filter(i => active === "All" || i.category === active);
+    $("grid").innerHTML = shown.map(card).join("");
+    const left = shown.filter(i => !claims[i.id]).length;
+    $("count").textContent = showClaims
+      ? `${left} of ${shown.length} still available`
+      : `${shown.length} ${shown.length === 1 ? "gift" : "gifts"}`;
+    $("chips").innerHTML = cats.length > 2 ? cats.map(c => `<button class="chip" aria-pressed="${c === active}" data-cat="${esc(c)}">${esc(c)}</button>`).join("") : "";
+  }
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { active = b.dataset.cat; render(); } });
+
+  /* ---------- Toast ---------- */
+  let toastT;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  /* ---------- Store-link prompt ---------- */
+  let pending = null;   // { item, url }
+  function openModal(item, storeIdx) {
+    const s = item.stores[storeIdx];
+    pending = { item, url: s.url };
+    $("m-title").textContent = "Buying this one?";
+    $("m-text").textContent = `You're heading to ${s.name} for the ${item.name}. If you're going to buy it, mark it as claimed so nobody else gets the same thing. It stays a surprise: claims are hidden from the list owner.`;
+    $("m-sizes").innerHTML = (item.details || []).filter(d => /^(size|color)/i.test(d)).map(d => `<li>${esc(d)}</li>`).join("");
+    $("m-warn").classList.toggle("show", claims[item.id] === true);
+    $("m-claim").style.display = claims[item.id] === true ? "none" : "";
+    $("modal").classList.add("open"); document.body.classList.add("modal-open");
+    $(claims[item.id] === true ? "m-go" : "m-claim").focus();
+    // Refresh status in case someone claimed it since the page loaded.
+    fetchClaim(item.id).then(c => {
+      if (pending && pending.item === item) {
+        $("m-warn").classList.toggle("show", c === true);
+        $("m-claim").style.display = c === true ? "none" : "";
+      }
+    });
+  }
+  function closeModal() { $("modal").classList.remove("open"); document.body.classList.remove("modal-open"); pending = null; }
+  function go(url) { const w = window.open(url, "_blank"); if (w) w.opener = null; else location.href = url; }
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a.store");
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      openModal(byId[a.dataset.item], +a.dataset.store);
+    }
+  });
+  $("m-cancel").addEventListener("click", closeModal);
+  $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && pending) closeModal(); });
+  $("m-go").addEventListener("click", () => { const p = pending; closeModal(); go(p.url); });
+  $("m-claim").addEventListener("click", () => {
+    const p = pending; closeModal();
+    go(p.url); // open first (synchronously) so popup blockers allow it
+    setClaim(p.item.id, true)
+      .then(() => { render(); toast("Claimed! Thanks, others will know it's taken. 🎄"); })
+      .catch(() => toast("Couldn't save the claim. Please use “Mark as claimed” on the card later."));
+  });
+
+  /* ---------- Card claim buttons ---------- */
+  $("grid").addEventListener("click", async e => {
+    const c = e.target.closest("[data-claim]"), u = e.target.closest("[data-unclaim]");
+    if (!c && !u) return;
+    const id = (c || u).dataset.claim || (c || u).dataset.unclaim;
+    const item = byId[id];
+    if (c) {
+      const cur = await fetchClaim(id);
+      if (cur === true && !confirm("Someone already claimed this gift. Claim it anyway?")) { render(); return; }
+      if (!confirm(`Mark "${item.name}" as claimed?\n\nOnly do this if you're buying it.`)) return;
+    } else if (!confirm(`Undo the claim on "${item.name}"?\n\nOnly do this if you claimed it and aren't buying it after all.`)) return;
+    (c || u).disabled = true;
+    try {
+      await setClaim(id, !!c);
+      toast(c ? "Claimed! Thanks, others will know it's taken. 🎄" : "Claim removed.");
+    } catch { toast("Couldn't reach the claim service. Please try again in a moment."); }
+    render();
+  });
+
+  render();
+  Promise.all(items.map(i => fetchClaim(i.id))).then(render);
+
+  /* ---------- Snow ---------- */
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = $("snow"), ctx = cv.getContext("2d");
+  let W, H, flakes = [];
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(160, (W * H) / 9000));
+    flakes = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.25,
+      d: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.3
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.fill();
+      if (!reduce) {
+        f.d += 0.01; f.y += f.s * (1 + f.r * 0.3); f.x += Math.sin(f.d) * 0.4;
+        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+        if (f.x > W + 5) f.x = -5; else if (f.x < -5) f.x = W + 5;
+      }
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  addEventListener("resize", () => { size(); if (reduce) draw(); });
+  size(); draw();
+})();
+</script>
+</body>
+</html>
