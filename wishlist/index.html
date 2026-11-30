@@ -284,7 +284,10 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="wishlist.js"></script>
+<script>
+  // Load the list data fresh on every visit (GitHub Pages caches files ~10 min).
+  document.write('<script src="wishlist.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script>
 (function () {
   const data = window.WISHLIST || { items: [] };
