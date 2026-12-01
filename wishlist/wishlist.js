@@ -158,6 +158,7 @@ window.WISHLIST = {
       details: ["Format: 4K UHD disc"],
       stores: [
         { name: "Amazon", price: "$23.99", note: "4K UHD disc set", url: "https://www.amazon.com/Encanto-Feature-UHD-Jared-Bush/dp/B09NP1GFYD" },
+        { name: "Best Buy", price: "$23.90", note: "4K + Blu-ray + Digital (marketplace seller)", url: "https://www.bestbuy.com/product/encanto-4k-blu-ray-4k-ultra-hd-blu-ray/J32FGLSXW6" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/encanto%204k" }
       ]
     },
@@ -169,8 +170,7 @@ window.WISHLIST = {
       description: "The original, newly restored in 4K. Released Sept 2025, also as a limited SteelBook.",
       details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
       stores: [
-        { name: "Amazon", price: "~$26.68", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/dp/B0FPMQSDW6" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+1982+4K+Ultra+HD" },
+        { name: "Amazon", price: "$26.68", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/Tron-Blu-ray-Digital-Jeff-Bridges/dp/B0FPMQSDW6/" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+4k" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%204k" }
       ]
@@ -183,8 +183,7 @@ window.WISHLIST = {
       description: "The 2010 sequel on 4K UHD. Released Sept 2025, also as a limited SteelBook.",
       details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
       stores: [
-        { name: "Amazon", note: "4K UHD + Blu-ray", url: "https://www.amazon.com/dp/B0FW2JJYPB" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+Legacy+4K+Ultra+HD" },
+        { name: "Amazon", price: "$36.99", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/Tron-Legacy-Digital-Jeff-Bridges/dp/B0FPMPZJNB" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+legacy+4k" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%20legacy%204k" }
       ]
@@ -199,6 +198,7 @@ window.WISHLIST = {
       stores: [
         { name: "Amazon", price: "$22.94", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/dp/B0G4DZLVSQ" },
         { name: "Walmart", price: "$22.94", note: "4K + Blu-ray + Digital", url: "https://www.walmart.com/ip/Tron-Ares-4K-Ultra-HD-Blu-ray-Digital-Copy-Walt-Disney-Pictures-Action-Adventure-Sci-Fi/18319200739" },
+        { name: "Best Buy", price: "$22.94", note: "4K + Blu-ray + Digital (marketplace seller)", url: "https://www.bestbuy.com/product/tron-ares-4k-blu-ray-standard-4k-ultra-hd-blu-ray/J7GCWZPPCJ" },
         { name: "Target", price: "$32.99", note: "4K UHD", url: "https://www.target.com/p/tron-ares/-/A-1013843527" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%20ares%204k" }
       ]
