@@ -157,9 +157,7 @@ window.WISHLIST = {
       description: "Physical 4K UHD disc, please (not digital-only). The 4K + Blu-ray + Digital combo is perfect.",
       details: ["Format: 4K UHD disc"],
       stores: [
-        { name: "Amazon", note: "4K UHD + Blu-ray", url: "https://www.amazon.com/dp/B09S4P5FVN" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Encanto+4K+Ultra+HD" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=encanto+4k" },
+        { name: "Amazon", price: "$23.99", note: "4K UHD disc set", url: "https://www.amazon.com/Encanto-Feature-UHD-Jared-Bush/dp/B09NP1GFYD" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/encanto%204k" }
       ]
     },
@@ -199,9 +197,9 @@ window.WISHLIST = {
       description: "The 2025 film on 4K UHD (released January 2026).",
       details: ["Format: 4K UHD disc"],
       stores: [
-        { name: "Amazon", price: "~$22.94", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/dp/B0G4DZLVSQ" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+Ares+4K+Ultra+HD" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+ares+4k" },
+        { name: "Amazon", price: "$22.94", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/dp/B0G4DZLVSQ" },
+        { name: "Walmart", price: "$22.94", note: "4K + Blu-ray + Digital", url: "https://www.walmart.com/ip/Tron-Ares-4K-Ultra-HD-Blu-ray-Digital-Copy-Walt-Disney-Pictures-Action-Adventure-Sci-Fi/18319200739" },
+        { name: "Target", price: "$32.99", note: "4K UHD", url: "https://www.target.com/p/tron-ares/-/A-1013843527" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%20ares%204k" }
       ]
     },
