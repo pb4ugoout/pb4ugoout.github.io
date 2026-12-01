@@ -14,7 +14,7 @@
 window.WISHLIST = {
   title: "Christmas Wish List",
   subtitle: "A few things I'd love this year. Each gift has a couple of places to buy it. If you buy something, please mark it as claimed so nobody doubles up (I won't peek!).",
-  updated: "2026-11-30",
+  updated: "2026-12-01",
   claimNamespace: "ghostlytech-xmas-2026",
   items: [
     {
