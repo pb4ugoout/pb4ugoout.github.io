@@ -198,7 +198,7 @@
 
   .buy-label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-weight: 600; margin: auto 0 8px; }
   .stores { list-style: none; margin: 0; padding: 0 0 12px; display: grid; gap: 6px; }
-  .stores.folds:not(.open) > li:nth-child(n+4) { display: none; }
+  .stores.folds:not(.open) > li:nth-child(n+3) { display: none; }
   .stores.folds { padding-bottom: 8px; }
   .more-btn {
     display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
@@ -530,7 +530,7 @@
       </a>${btn}</li>`;
   }
 
-  const SHOW_FIRST = 3, SHOW_MAX = 4;   // lists longer than 4 rows show 3 and fold the rest
+  const SHOW_FIRST = 2, SHOW_MAX = 2;   // show 2 rows; anything more folds behind "Show more"
   const expanded = new Set();
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-more]");
@@ -551,8 +551,10 @@
     } else {
       const priced = item.stores.filter(s => s.price);
       const cheapest = Math.min(...priced.map(s => priceNum(s.price)));
-      stores = item.stores.map(s => {
-        const isBest = priced.length > 1 && priceNum(s.price) === cheapest;
+      // Cheapest first; rows without a price go last (sort is stable, so ties keep their order).
+      const sorted = [...item.stores].sort((a, b) => priceNum(a.price) - priceNum(b.price) || 0);
+      stores = sorted.map(s => {
+        const isBest = priced.length > 1 && s === sorted[0] && priceNum(s.price) === cheapest;
         return `<li><a class="store" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"
           data-claim-id="${item.multiple ? "" : esc(item.id)}" data-name="${esc(item.name)}" data-store-name="${esc(s.name)}" data-item="${esc(item.id)}">
           ${logo(s.name)}

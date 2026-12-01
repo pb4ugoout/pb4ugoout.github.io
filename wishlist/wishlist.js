@@ -143,7 +143,7 @@ window.WISHLIST = {
       description: "4-port GaN wall charger (3× USB-C + USB-A) with a color display showing live charging stats.",
       details: ["Model A2697", "140W, 4 ports"],
       stores: [
-        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0DFCH3C4W" },
+        { name: "Amazon", price: "~$89.99", note: "Exact item (third-party seller)", url: "https://www.amazon.com/dp/B0DFCH3C4W" },
         { name: "Target", note: "Same charger", url: "https://www.target.com/p/anker-charger-140w-4-port-with-digital-display/-/A-94599925" },
         { name: "B&H Photo", note: "Same charger", url: "https://www.bhphotovideo.com/c/product/1907340-REG/anker_a2697j41_140w_4_port_usb_charger.html" }
       ]
@@ -158,7 +158,7 @@ window.WISHLIST = {
       description: "Physical 4K UHD disc, please (not digital-only). The 4K + Blu-ray + Digital combo is perfect.",
       details: ["Format: 4K UHD disc"],
       stores: [
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Encanto+4K+Ultra+HD+Blu-ray" },
+        { name: "Amazon", note: "4K UHD + Blu-ray", url: "https://www.amazon.com/dp/B09S4P5FVN" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Encanto+4K+Ultra+HD" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=encanto+4k" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/encanto%204k" }
@@ -172,7 +172,7 @@ window.WISHLIST = {
       description: "The original, newly restored in 4K. Released Sept 2025, also as a limited SteelBook.",
       details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
       stores: [
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Tron+1982+4K+Ultra+HD" },
+        { name: "Amazon", price: "~$26.68", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/dp/B0FPMQSDW6" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+1982+4K+Ultra+HD" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+4k" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%204k" }
@@ -186,7 +186,7 @@ window.WISHLIST = {
       description: "The 2010 sequel on 4K UHD. Released Sept 2025, also as a limited SteelBook.",
       details: ["Format: 4K UHD disc", "SteelBook is a bonus"],
       stores: [
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Tron+Legacy+4K+Ultra+HD" },
+        { name: "Amazon", note: "4K UHD + Blu-ray", url: "https://www.amazon.com/dp/B0FW2JJYPB" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+Legacy+4K+Ultra+HD" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+legacy+4k" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%20legacy%204k" }
@@ -200,7 +200,7 @@ window.WISHLIST = {
       description: "The 2025 film on 4K UHD (released January 2026).",
       details: ["Format: 4K UHD disc"],
       stores: [
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Tron+Ares+4K+Ultra+HD" },
+        { name: "Amazon", price: "~$22.94", note: "4K + Blu-ray + Digital", url: "https://www.amazon.com/dp/B0G4DZLVSQ" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=Tron+Ares+4K+Ultra+HD" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=tron+ares+4k" },
         { name: "Barnes & Noble", note: "Search results", url: "https://www.barnesandnoble.com/s/tron%20ares%204k" }
@@ -217,7 +217,7 @@ window.WISHLIST = {
       details: ["Set 10295"],
       stores: [
         { name: "LEGO", price: "$169.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/porsche-911-10295" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+10295+Porsche+911" },
+        { name: "Amazon", price: "$169.99", note: "Sold by Amazon", url: "https://www.amazon.com/dp/B08T26NDPN" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+10295" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+10295" }
       ]
@@ -231,7 +231,7 @@ window.WISHLIST = {
       details: ["Set 77984"],
       stores: [
         { name: "LEGO", price: "$199.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/jurassic-park-jeep-wrangler-77984" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+77984" },
+        { name: "Amazon", note: "Exact set", url: "https://www.amazon.com/dp/B0GJD9PJYV" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+77984" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+77984" }
       ]
@@ -245,7 +245,7 @@ window.WISHLIST = {
       details: ["Set 72306"],
       stores: [
         { name: "LEGO", price: "$179.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/playstation-72306" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+72306+PlayStation" },
+        { name: "Amazon", note: "Exact set", url: "https://www.amazon.com/dp/B0GGSBQZY9" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+72306" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+72306" }
       ]
@@ -259,7 +259,7 @@ window.WISHLIST = {
       details: ["Set 76330"],
       stores: [
         { name: "LEGO", price: "$79.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-logo-76330" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+76330" },
+        { name: "Amazon", price: "~$79.95", note: "Exact set", url: "https://www.amazon.com/dp/B0FMYYJN1J" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76330" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76330" }
       ]
@@ -273,7 +273,7 @@ window.WISHLIST = {
       details: ["Set 76333"],
       stores: [
         { name: "LEGO", price: "$29.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-robin-batmobile-76333" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=LEGO+76333" },
+        { name: "Amazon", note: "Exact set", url: "https://www.amazon.com/dp/B0GRSSXFT8" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76333" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76333" }
       ]
@@ -302,7 +302,7 @@ window.WISHLIST = {
       description: "A 3D wooden DIY book nook that slides between books on a shelf, showing a lit-up magic academy scene.",
       details: ["Exact kit linked on Amazon"],
       stores: [
-        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0F5GR8DR2" }
+        { name: "Amazon", price: "~$35.99", note: "Exact item", url: "https://www.amazon.com/dp/B0F5GR8DR2" }
       ]
     },
 
@@ -391,7 +391,7 @@ window.WISHLIST = {
       description: "Classic Twizzlers twists. Always appreciated.",
       details: [],
       stores: [
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Twizzlers+twists" },
+        { name: "Amazon", price: "~$28.27", note: "6 × 16 oz bags of Twists", url: "https://www.amazon.com/dp/B001GVISJM" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=twizzlers" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=twizzlers" }
       ]
