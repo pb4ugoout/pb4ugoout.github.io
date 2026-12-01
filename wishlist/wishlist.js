@@ -357,6 +357,20 @@ window.WISHLIST = {
       ]
     },
 
+    {
+      id: "vflex-diy-bundle",
+      name: "Werewolf VFLEX + DIY Bundle",
+      category: "Tech",
+      image: "https://werewolf.us/cdn/shop/files/VFLEX_DIY_Bundle.jpg?v=1786738001&width=800",
+      description: "One VFLEX base plus a DIY adapter, so a custom power lead can be wired to any device and powered from USB-C PD. More than one is welcome.",
+      details: ["Includes: 1 VFLEX base + 1 DIY adapter"],
+      stores: [
+        { name: "Werewolf", price: "$12.00", note: "Official store (maker of VFLEX)", url: "https://werewolf.us/products/vflex-diy-adapter-bundle" },
+        { name: "ameriDroid", price: "$12.00", note: "Ships from the US", url: "https://ameridroid.com/products/vflex-diy-bundle" },
+        { name: "Micro Center", note: "Stock varies by store", url: "https://www.microcenter.com/product/709376/werewolf-vflex-diy-bundle" }
+      ]
+    },
+
     /* ---------- Treats ---------- */
     {
       id: "mentos-fruit",
