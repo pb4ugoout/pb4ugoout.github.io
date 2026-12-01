@@ -53,9 +53,8 @@ window.WISHLIST = {
       details: ["Size: Men's X-Large (11–12)", "Color: Dark Brown", "Style 302ALTS"],
       stores: [
         { name: "Rainbow Sandals", price: "$79.00", note: "Official store, free shipping over $50", url: "https://www.rainbowsandals.com/product/302ALTS0" },
-        { name: "Sports Basement", note: "Same sandal", url: "https://www.sportsbasement.com/products/premier-leather-double-layer" },
-        { name: "Zappos", note: "Search results", url: "https://www.zappos.com/search?term=rainbow%20sandals%20double%20layer%20premier%20leather%20men" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Rainbow+Sandals+men%27s+double+layer+premier+leather+302ALTS" }
+        { name: "Sports Basement", price: "$79.00", note: "Same sandal", url: "https://www.sportsbasement.com/products/premier-leather-double-layer?variant=39280910532680" },
+        { name: "Amazon", price: "$79.00", note: "Pick Dark Brown, Men's XL (11–12)", url: "https://www.amazon.com/dp/B000KK975Y/" }
       ]
     },
     {
@@ -132,7 +131,7 @@ window.WISHLIST = {
       details: ["Model A2687", "160W, 3× USB-C"],
       stores: [
         { name: "Anker", price: "$99.99", note: "Official store (sale price, normally $149.99)", url: "https://www.anker.com/products/a2687-anker-prime-charger-160w-3-ports-gan" },
-        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0F9NK4M7Q" }
+        { name: "Amazon", price: "$99.99", note: "Exact item, same price as Anker", url: "https://www.amazon.com/dp/B0F9NK4M7Q" }
       ]
     },
     {
@@ -143,7 +142,7 @@ window.WISHLIST = {
       description: "4-port GaN wall charger (3× USB-C + USB-A) with a color display showing live charging stats.",
       details: ["Model A2697", "140W, 4 ports"],
       stores: [
-        { name: "Amazon", price: "~$89.99", note: "Exact item (third-party seller)", url: "https://www.amazon.com/dp/B0DFCH3C4W" },
+        { name: "Amazon", price: "$89.99", note: "Exact item, same price as Anker", url: "https://www.amazon.com/dp/B0DFCH3C4W" },
         { name: "Target", note: "Same charger", url: "https://www.target.com/p/anker-charger-140w-4-port-with-digital-display/-/A-94599925" },
         { name: "B&H Photo", note: "Same charger", url: "https://www.bhphotovideo.com/c/product/1907340-REG/anker_a2697j41_140w_4_port_usb_charger.html" }
       ]
@@ -217,7 +216,6 @@ window.WISHLIST = {
       details: ["Set 10295"],
       stores: [
         { name: "LEGO", price: "$169.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/porsche-911-10295" },
-        { name: "Amazon", price: "$169.99", note: "Sold by Amazon", url: "https://www.amazon.com/dp/B08T26NDPN" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+10295" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+10295" }
       ]
@@ -231,7 +229,6 @@ window.WISHLIST = {
       details: ["Set 77984"],
       stores: [
         { name: "LEGO", price: "$199.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/jurassic-park-jeep-wrangler-77984" },
-        { name: "Amazon", note: "Exact set", url: "https://www.amazon.com/dp/B0GJD9PJYV" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+77984" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+77984" }
       ]
@@ -245,7 +242,6 @@ window.WISHLIST = {
       details: ["Set 72306"],
       stores: [
         { name: "LEGO", price: "$179.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/playstation-72306" },
-        { name: "Amazon", note: "Exact set", url: "https://www.amazon.com/dp/B0GGSBQZY9" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+72306" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+72306" }
       ]
@@ -259,7 +255,6 @@ window.WISHLIST = {
       details: ["Set 76330"],
       stores: [
         { name: "LEGO", price: "$79.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-logo-76330" },
-        { name: "Amazon", price: "~$79.95", note: "Exact set", url: "https://www.amazon.com/dp/B0FMYYJN1J" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76330" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76330" }
       ]
@@ -273,7 +268,6 @@ window.WISHLIST = {
       details: ["Set 76333"],
       stores: [
         { name: "LEGO", price: "$29.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-robin-batmobile-76333" },
-        { name: "Amazon", note: "Exact set", url: "https://www.amazon.com/dp/B0GRSSXFT8" },
         { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76333" },
         { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76333" }
       ]
@@ -288,7 +282,6 @@ window.WISHLIST = {
       stores: [
         { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Black (5005375)", url: "https://www.lego.com/en-us/product/lego-minifigure-display-case-16-5005375" },
         { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Red (5004892)", url: "https://www.lego.com/en-us/product/lego-mf-display-case-16-red-5004892" },
-        { name: "Amazon", note: "Search: Display Case 16, black or red", url: "https://www.amazon.com/s?k=LEGO+minifigure+display+case+16" },
         { name: "Target", note: "Search: Display Case 16", url: "https://www.target.com/s?searchTerm=lego+minifigure+display+case+16" }
       ]
     },
@@ -378,9 +371,8 @@ window.WISHLIST = {
       description: "Chewy Mentos in fruit flavors: strawberry, rainbow fruit, etc. No mint!",
       details: ["Fruit flavors only"],
       stores: [
-        { name: "Amazon", note: "Example: strawberry rolls", url: "https://www.amazon.com/dp/B0FBZCQSMP" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=mentos+fruit" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=mentos+fruit" }
+        { name: "Amazon", price: "$8.84", note: "Strawberry, individually wrapped", url: "https://www.amazon.com/Strawberry-Individually-Wrapped-Birthdays-Holidays/dp/B0DQLQNK3K" },
+        { name: "Walmart", price: "$13.29", note: "Strawberry rolls, 6-count", url: "https://www.walmart.com/ip/Mentos-Chewy-Mint-Candy-Roll-Strawberry-Nut-Free-Regular-Size-1-32-oz-6-Count/567499334" }
       ]
     },
     {
@@ -391,9 +383,9 @@ window.WISHLIST = {
       description: "Classic Twizzlers twists. Always appreciated.",
       details: [],
       stores: [
-        { name: "Amazon", price: "~$28.27", note: "6 × 16 oz bags of Twists", url: "https://www.amazon.com/dp/B001GVISJM" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=twizzlers" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=twizzlers" }
+        { name: "Amazon", price: "~$4.71/bag", note: "6 × 16 oz bags for ~$28.27", url: "https://www.amazon.com/dp/B001GVISJM" },
+        { name: "Walmart", price: "$4.62", note: "16 oz bag of Twists", url: "https://www.walmart.com/ip/Twizzlers-Twists-Strawberry-Flavored-Licorice-Style-Low-Fat-Candy-Bag-16-oz/10535678" },
+        { name: "Target", price: "$4.89", note: "16 oz bag of Twists", url: "https://www.target.com/p/twizzlers-strawberry-flavored-licorice-twists-low-fat-candy-16oz/-/A-50434698" }
       ]
     }
   ]
