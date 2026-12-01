@@ -27,9 +27,8 @@ window.WISHLIST = {
       description: "My favorite chocolate, a rare single-origin Venezuelan bar from Tuscany. I'd rather have a few bars of this than anything else on the list, so more is better!",
       details: ["50g (1.75 oz) bars", "More than one is welcome"],
       stores: [
-        { name: "Chocosphere", price: "$21.99", note: "Single bar, US seller", url: "https://www.chocosphere.com/products/amedei-porcelana-70-percent-single-origin-bittersweet-dark-chocolate-bar-50g" },
         { name: "Bar & Cocoa", price: "$22.00", note: "Single bar, US seller", url: "https://barandcocoa.com/products/amedei-porcelana-70" },
-        { name: "Amazon", price: "~$39.99", note: "2-pack (exact item)", url: "https://www.amazon.com/dp/B00BG2HNS8" }
+        { name: "Amazon", price: "~$20/bar", note: "2-pack for ~$39.99 (exact item)", url: "https://www.amazon.com/dp/B00BG2HNS8" }
       ]
     },
     {
@@ -42,8 +41,7 @@ window.WISHLIST = {
       details: ["Touch version", "Part # PIM579"],
       stores: [
         { name: "Pimoroni", price: "$48.00", note: "Maker's own store, ships from the UK", url: "https://shop.pimoroni.com/en-us/products/hyperpixel-round?variant=39381081882707" },
-        { name: "PiShop.us", price: "$62.45", note: "US seller, faster shipping", url: "https://www.pishop.us/product/hyperpixel-2-1-round-hi-res-display-for-raspberry-pi/" },
-        { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Pimoroni+HyperPixel+2.1+Round+PIM579" }
+        { name: "PiShop.us", price: "$62.45", note: "US seller, faster shipping", url: "https://www.pishop.us/product/hyperpixel-2-1-round-hi-res-display-for-raspberry-pi/" }
       ]
     },
     {
@@ -347,7 +345,7 @@ window.WISHLIST = {
       category: "Tech",
       priority: "top",
       image: "https://werewolf.us/cdn/shop/files/P1010324.jpg?v=1788193776&width=800",
-      description: "Three VFLEX units that power almost any DC barrel-jack gadget from a USB-C PD charger or power bank, with the voltage set in an app (3.3V–48V). Comes with 8 barrel-jack adapter cables. Please get this exact kit from Werewolf.",
+      description: "Three VFLEX units that power almost any barrel-jack gadget from a USB-C PD charger, with the voltage set in an app (3.3V–48V).",
       details: ["Exact item: VFLEX Starter Kit Lite", "3 VFLEX bases + 8 adapter cables"],
       stores: [
         { name: "Werewolf", price: "$48.00", note: "Official store (maker of VFLEX)", url: "https://werewolf.us/collections/werewolf-products/products/vflex-starter-kit" }
