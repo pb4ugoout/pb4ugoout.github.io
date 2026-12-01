@@ -101,6 +101,48 @@
   .reveal:hover { color: var(--gold); border-color: var(--gold); }
   .reveal[aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); border-style: solid; }
 
+  /* Top picks swiper */
+  .picks { margin: 0 0 34px; }
+  .picks[hidden] { display: none; }
+  .picks-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .picks-head h2 { font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .picks-head h2 .star { color: var(--gold); }
+  .picks-head .sub { font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .track .ribbon { display: none; }   /* the section title already says "Top picks" */
+  .swipe-hint { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gold); white-space: nowrap; }
+  .swipe-hint .hand { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+  .nav-btns { display: flex; gap: 8px; }
+  .nav-btn {
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--card-border); background: var(--card); color: var(--text);
+    font-size: 18px; display: grid; place-items: center; transition: all .18s ease;
+  }
+  .nav-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+  .nav-btn:disabled { opacity: .3; cursor: default; }
+  .track-wrap { position: relative; }
+  .track-wrap::before, .track-wrap::after {
+    content: ""; position: absolute; top: 0; bottom: 14px; width: 48px; z-index: 2; pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .track-wrap::before { left: 0; background: linear-gradient(90deg, var(--bg-0), transparent); opacity: 0; }
+  .track-wrap::after { right: 0; background: linear-gradient(270deg, var(--bg-0), transparent); }
+  .track-wrap.at-start::before { opacity: 0; }
+  .track-wrap:not(.at-start)::before { opacity: 1; }
+  .track-wrap.at-end::after { opacity: 0; }
+  .track {
+    display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 6px 2px 14px; scroll-padding: 0 2px; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; align-items: stretch;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track > .card { flex: 0 0 min(360px, 84%); scroll-snap-align: start; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; cursor: pointer; background: rgba(255,255,255,.22); transition: all .25s ease; }
+  .dot[aria-current="true"] { width: 26px; background: var(--gold); }
+  .picks-label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; margin: 0 0 14px; }
+  .empty-note { color: var(--muted); text-align: center; padding: 20px 0 40px; grid-column: 1 / -1; }
+
   /* Grid */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; padding-bottom: 40px; }
   .card {
@@ -250,8 +292,16 @@
     .cd-num { font-size: 28px; }
     .claim-hint { display: none; }
     .claim-row { justify-content: flex-end; }
+    .picks-head h2 { font-size: 22px; }
+    .track { gap: 14px; }
+    .track > .card { flex-basis: 86%; }
   }
+  @media (hover: none) { .nav-btns { display: none; } }
+  @media (hover: hover) { .swipe-hint .touch { display: none; } }
+  @media (hover: none) { .swipe-hint .mouse { display: none; } }
   @media (prefers-reduced-motion: reduce) {
+    .swipe-hint .hand { animation: none; }
+    .track { scroll-behavior: auto; }
     .card, .card:hover, .media img, .modal, .modal-bg.open { animation: none; transition: none; transform: none; }
   }
 </style>
@@ -266,6 +316,21 @@
     <p class="subtitle" id="subtitle"></p>
     <div class="countdown" id="countdown" aria-live="polite"></div>
   </header>
+
+  <section class="picks" id="picks" aria-roledescription="carousel" aria-label="Top picks" hidden>
+    <div class="picks-head">
+      <h2><span class="star">★</span> Top picks</h2>
+      <span class="swipe-hint" aria-hidden="true"><span class="touch">Swipe</span><span class="mouse">Scroll</span> for more <span class="hand">→</span></span>
+      <div class="nav-btns">
+        <button class="nav-btn" id="p-prev" aria-label="Previous top pick">←</button>
+        <button class="nav-btn" id="p-next" aria-label="Next top pick">→</button>
+      </div>
+    </div>
+    <div class="track-wrap at-start" id="track-wrap">
+      <div class="track" id="track" tabindex="0" aria-label="Top picks, scroll sideways"></div>
+    </div>
+    <div class="dots" id="dots" role="tablist" aria-label="Choose a top pick"></div>
+  </section>
 
   <div class="toolbar">
     <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
@@ -500,9 +565,53 @@
 
   const cats = ["All", ...new Set(items.map(i => i.category).filter(Boolean))];
   let active = "All", firstRender = true;
+  const tops = items.filter(i => i.priority === "top");
+  const track = $("track");
+  function renderPicks() {
+    $("picks").hidden = tops.length === 0;
+    if (!tops.length) return;
+    const x = track.scrollLeft;
+    track.innerHTML = tops.map(card).join("");
+    track.scrollLeft = x;
+    $("dots").innerHTML = tops.length > 1 ? tops.map((t, i) =>
+      `<button class="dot" role="tab" data-i="${i}" aria-label="${esc(t.name)}"></button>`).join("") : "";
+    updatePicks();
+  }
+  function cardStep() {
+    const c = track.children;
+    return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : track.clientWidth;
+  }
+  function updatePicks() {
+    const max = track.scrollWidth - track.clientWidth;
+    const atStart = track.scrollLeft <= 4, atEnd = track.scrollLeft >= max - 4;
+    $("track-wrap").classList.toggle("at-start", atStart);
+    $("track-wrap").classList.toggle("at-end", atEnd);
+    $("p-prev").disabled = atStart; $("p-next").disabled = atEnd;
+    const scrollable = max > 4;
+    document.querySelector(".swipe-hint").style.visibility = scrollable && atStart ? "visible" : "hidden";
+    $("p-prev").parentNode.style.visibility = scrollable ? "visible" : "hidden";
+    $("dots").style.display = scrollable ? "" : "none";
+    const idx = atEnd ? tops.length - 1 : Math.round(track.scrollLeft / cardStep());
+    [...$("dots").children].forEach((d, i) => d.setAttribute("aria-current", String(i === idx)));
+  }
+  const scrollToCard = (i) => track.scrollTo({ left: track.children[i].offsetLeft - track.children[0].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  track.addEventListener("scroll", () => requestAnimationFrame(updatePicks), { passive: true });
+  window.addEventListener("resize", updatePicks);
+  $("p-prev").addEventListener("click", () => track.scrollBy({ left: -cardStep(), behavior: "smooth" }));
+  $("p-next").addEventListener("click", () => track.scrollBy({ left: cardStep(), behavior: "smooth" }));
+  $("dots").addEventListener("click", e => { const d = e.target.closest(".dot"); if (d) scrollToCard(+d.dataset.i); });
+  track.addEventListener("keydown", e => {
+    if (e.target !== track) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: cardStep(), behavior: "smooth" }); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -cardStep(), behavior: "smooth" }); }
+  });
+
   function render() {
     const shown = items.filter(i => active === "All" || i.category === active);
-    $("grid").innerHTML = shown.map(card).join("");
+    renderPicks();
+    const rest = shown.filter(i => i.priority !== "top");
+    $("grid").innerHTML = rest.length ? rest.map(card).join("")
+      : `<p class="empty-note">Everything in this category is in Top picks above.</p>`;
     firstRender = false;
     const left = shown.filter(i => !isClaimed(i)).length;
     $("count").textContent = showClaims
@@ -560,7 +669,8 @@
   });
 
   /* ---------- Card claim buttons ---------- */
-  $("grid").addEventListener("click", async e => {
+  document.addEventListener("click", async e => {
+    if (!e.target.closest(".card")) return;   // cards live in the grid and the Top picks swiper
     const c = e.target.closest("[data-claim]"), u = e.target.closest("[data-unclaim]");
     if (!c && !u) return;
     const id = (c || u).dataset.claim || (c || u).dataset.unclaim;
