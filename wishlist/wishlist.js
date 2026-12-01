@@ -214,8 +214,7 @@ window.WISHLIST = {
       details: ["Set 10295"],
       stores: [
         { name: "LEGO", price: "$169.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/porsche-911-10295" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+10295" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+10295" }
+        { name: "Target", price: "$169.99", note: "Exact set", url: "https://www.target.com/p/lego-icons-porsche-911-collectible-car-model-kit-10295/-/A-80130370" }
       ]
     },
     {
@@ -227,8 +226,7 @@ window.WISHLIST = {
       details: ["Set 77984"],
       stores: [
         { name: "LEGO", price: "$199.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/jurassic-park-jeep-wrangler-77984" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+77984" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+77984" }
+        { name: "Target", price: "$199.99", note: "Exact set", url: "https://www.target.com/p/lego-jurassic-world-jurassic-park-jeep-wrangler-77984/-/A-94976840" }
       ]
     },
     {
@@ -239,9 +237,7 @@ window.WISHLIST = {
       description: "1,911-piece original PlayStation with controller, plus hidden Ape Escape and Gran Turismo dioramas.",
       details: ["Set 72306"],
       stores: [
-        { name: "LEGO", price: "$179.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/playstation-72306" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+72306" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+72306" }
+        { name: "LEGO", price: "$179.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/playstation-72306" }
       ]
     },
     {
@@ -253,8 +249,7 @@ window.WISHLIST = {
       details: ["Set 76330"],
       stores: [
         { name: "LEGO", price: "$79.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-logo-76330" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76330" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76330" }
+        { name: "Target", price: "$79.99", note: "Exact set", url: "https://www.target.com/p/lego-dc-batman-batman-logo-building-toy-76330/-/A-94756916" }
       ]
     },
     {
@@ -266,8 +261,7 @@ window.WISHLIST = {
       details: ["Set 76333"],
       stores: [
         { name: "LEGO", price: "$29.99", note: "Official LEGO store", url: "https://www.lego.com/en-us/product/batman-robin-batmobile-76333" },
-        { name: "Walmart", note: "Search results", url: "https://www.walmart.com/search?q=LEGO+76333" },
-        { name: "Target", note: "Search results", url: "https://www.target.com/s?searchTerm=lego+76333" }
+        { name: "Target", price: "$29.99", note: "Exact set", url: "https://www.target.com/p/lego-dc-batman-batman-38-robin-batmobile-76333/-/A-94756936" }
       ]
     },
     {
