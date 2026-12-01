@@ -280,8 +280,7 @@ window.WISHLIST = {
       description: "The large 8-wide case that holds 16 minifigures in two rows of 8. Black or red only, please (not the smaller 4-wide \"Display Case 8\"). More than one is welcome.",
       details: ["Size: Display Case 16 (8 wide)", "Color: Black or Red"],
       stores: [
-        { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Black (5005375)", url: "https://www.lego.com/en-us/product/lego-minifigure-display-case-16-5005375" },
-        { name: "LEGO", price: "$34.99", note: "Minifigure Display Case 16, Red (5004892)", url: "https://www.lego.com/en-us/product/lego-mf-display-case-16-red-5004892" },
+        { name: "LEGO", price: "$34.99", note: "Display Case 16 in black or red, same price", url: "https://www.lego.com/en-us/search?q=minifigure%20display%20case%2016" },
         { name: "Target", note: "Search: Display Case 16", url: "https://www.target.com/s?searchTerm=lego+minifigure+display+case+16" }
       ]
     },
