@@ -60,15 +60,18 @@ window.WISHLIST = {
     },
     {
       id: "oxford-shirts",
-      name: "Oxford Button-Down Shirts (any of these brands)",
+      name: "Oxford Button-Down Shirts",
       category: "Clothing",
       image: "https://s7d2.scene7.com/is/image/aeo/0153_3290_405_of",
-      description: "Classic long-sleeve button-downs. I prefer the thicker oxford cotton. Any solid color or simple stripe works, and any of these brands is great.",
-      details: ["Size: Large", "Thick oxford cotton preferred", "Regular / standard fit"],
+      description: "Long-sleeve button-downs, ideally in the thicker oxford cotton. Solids, stripes, checks: almost any color or pattern is great. Any of these brands (or similar) works.",
+      details: ["Size: Large", "Thick oxford cotton preferred", "Solids, stripes or checks"],
       stores: [
-        { name: "Old Navy", price: "$15.99", note: "Classic Fit Everyday Oxford (sale price)", url: "https://oldnavy.gap.com/browse/product.do?pid=689886022" },
-        { name: "Gap", price: "$23.00", note: "Oxford Button-Down Shirt (sale price)", url: "https://www.gap.com/browse/product.do?pid=619568022" },
-        { name: "American Eagle", price: "$32.97", note: "AE Standard Fit Oxford (sale price)", url: "https://www.ae.com/us/en/p/men/tops/shirts-flannels/ae-standard-fit-oxford-button-up-shirt/0153_3290_405" }
+        { name: "Old Navy", note: "Classic Fit Everyday Oxford", url: "https://oldnavy.gap.com/browse/product.do?pid=689886022" },
+        { name: "Gap", note: "Oxford Button-Down Shirt", url: "https://www.gap.com/browse/product.do?pid=619568022" },
+        { name: "American Eagle", note: "AE Standard Fit Oxford", url: "https://www.ae.com/us/en/p/men/tops/shirts-flannels/ae-standard-fit-oxford-button-up-shirt/0153_3290_405" },
+        { name: "J.Crew", note: "Broken-in Organic Cotton Oxford", url: "https://www.jcrew.com/p/mens/categories/clothing/shirts/broken-in-oxford/broken-in-organic-cotton-oxford-shirt/BE996" },
+        { name: "Lands' End", note: "Men's oxford shirts", url: "https://www.landsend.com/shop/mens-oxford-dress-shirts-tops/S-xfe-xez-ylh-y5b-yqn-xec" },
+        { name: "L.L.Bean", note: "Wrinkle-Free Classic Oxford Cloth Shirt", url: "https://www.llbean.com/llb/shop/34442?page=wrinkle-resistant-classic-oxford-cloth-shirt-traditional-fit" }
       ]
     },
     /* ---------- Graphic tees: one card, each design claimable on its own ---------- */

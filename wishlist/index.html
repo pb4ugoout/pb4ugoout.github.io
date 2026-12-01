@@ -198,6 +198,17 @@
 
   .buy-label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-weight: 600; margin: auto 0 8px; }
   .stores { list-style: none; margin: 0; padding: 0 0 12px; display: grid; gap: 6px; }
+  .stores.folds:not(.open) > li:nth-child(n+4) { display: none; }
+  .stores.folds { padding-bottom: 8px; }
+  .more-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+    margin: 0 0 14px; padding: 9px 12px; border-radius: 12px; cursor: pointer;
+    font: inherit; font-size: 13.5px; font-weight: 600; color: var(--gold);
+    background: transparent; border: 1px dashed rgba(232,193,112,.4); transition: all .18s ease;
+  }
+  .more-btn::after { content: "▾"; transition: transform .2s ease; }
+  .more-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
+  .more-btn:hover { background: var(--gold-soft); border-style: solid; }
   .store {
     display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text);
     padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.035);
@@ -453,7 +464,7 @@
     amazon: ["#ff9900", "a"], walmart: ["#0071dc", "W"], target: ["#cc0000", "◎"],
     pimoroni: ["#d6006e", "P"], "pishop.us": ["#c51a4a", "π"],
     "best buy": ["#0046be", "B"], ebay: ["#e53238", "e"], adafruit: ["#000000", "A"],
-    "old navy": ["#003764", "ON"], gap: ["#002554", "GAP"], "american eagle": ["#0b2240", "AE"],
+    "old navy": ["#003764", "ON"], gap: ["#002554", "GAP"], "american eagle": ["#0b2240", "AE"], "j.crew": ["#111", "J.C"], "lands' end": ["#1b3a5c", "LE"], "l.l.bean": ["#1f4d2c", "LLB"],
     rainbow: ["#7a4a2a", "R"], zappos: ["#003953", "Z"], "sports basement": ["#c8102e", "SB"],
     kohl: ["#5c0632", "K"], "open home": ["#18bcf2", "HA"], lego: ["#e3000b", "LEGO"], "under armour": ["#1d1d1d", "UA"], adidas: ["#000", "a"],
     anker: ["#00a7e1", "A"], "b&h": ["#1a1a1a", "B&H"], "barnes": ["#2a5934", "B&N"],
@@ -519,6 +530,20 @@
       </a>${btn}</li>`;
   }
 
+  const SHOW_FIRST = 3, SHOW_MAX = 4;   // lists longer than 4 rows show 3 and fold the rest
+  const expanded = new Set();
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-more]");
+    if (!b) return;
+    const id = b.dataset.more, ul = b.previousElementSibling;
+    const open = !expanded.has(id);
+    open ? expanded.add(id) : expanded.delete(id);
+    ul.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", String(open));
+    b.textContent = open ? "Show fewer" : b.dataset.closed;
+    if (!open) b.closest(".card").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+
   function card(item, i) {
     let stores;
     if (item.options) {
@@ -549,6 +574,13 @@
       media = `<div class="media emoji"><span class="fallback">${esc(item.emoji || "🎁")}</span>`;
     }
     const label = item.options ? `Pick a design (${item.options.length})` : "Where to buy";
+    // Long lists show the first few rows and fold the rest behind a "Show more" button.
+    const rowCount = item.options ? item.options.length : item.stores.length;
+    const folds = rowCount > SHOW_MAX, open = expanded.has(item.id);
+    const hiddenCount = rowCount - SHOW_FIRST;
+    const what = item.options ? (hiddenCount === 1 ? "design" : "designs") : (hiddenCount === 1 ? "store" : "stores");
+    const more = folds ? `<button class="more-btn" data-more="${esc(item.id)}" aria-expanded="${open}"
+        data-closed="Show ${hiddenCount} more ${what}">${open ? "Show fewer" : `Show ${hiddenCount} more ${what}`}</button>` : "";
     return `<article class="card${isClaimed(item) ? " claimed" : ""}" style="${firstRender ? `animation-delay:${i * 70}ms` : "animation:none"}">
       ${media}${pr}${item.category ? `<span class="cat">${esc(item.category)}</span>` : ""}
         <div class="stamp"><span>Claimed ✓</span></div>
@@ -558,7 +590,8 @@
         ${item.description ? `<p class="desc">${esc(item.description)}</p>` : ""}
         ${details ? `<ul class="details">${details}</ul>` : ""}
         <div class="buy-label">${label}</div>
-        <ul class="stores">${stores}</ul>
+        <ul class="stores${folds ? " folds" : ""}${open ? " open" : ""}">${stores}</ul>
+        ${more}
       </div>
       ${claimRow(item)}
     </article>`;
