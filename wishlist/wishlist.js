@@ -43,7 +43,6 @@ window.WISHLIST = {
       stores: [
         { name: "Pimoroni", price: "$48.00", note: "Maker's own store, ships from the UK", url: "https://shop.pimoroni.com/en-us/products/hyperpixel-round?variant=39381081882707" },
         { name: "PiShop.us", price: "$62.45", note: "US seller, faster shipping", url: "https://www.pishop.us/product/hyperpixel-2-1-round-hi-res-display-for-raspberry-pi/" },
-        { name: "Newegg", price: "~$70", url: "https://www.newegg.com/p/3D0-002H-000A5" },
         { name: "Amazon", note: "Search results", url: "https://www.amazon.com/s?k=Pimoroni+HyperPixel+2.1+Round+PIM579" }
       ]
     },
@@ -132,8 +131,7 @@ window.WISHLIST = {
       details: ["Model A2687", "160W, 3× USB-C"],
       stores: [
         { name: "Anker", price: "$99.99", note: "Official store (sale price, normally $149.99)", url: "https://www.anker.com/products/a2687-anker-prime-charger-160w-3-ports-gan" },
-        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0F9NK4M7Q" },
-        { name: "Newegg", note: "Same charger", url: "https://www.newegg.com/p/359-00D8-002T2" }
+        { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0F9NK4M7Q" }
       ]
     },
     {
@@ -146,7 +144,6 @@ window.WISHLIST = {
       stores: [
         { name: "Amazon", note: "Exact item", url: "https://www.amazon.com/dp/B0DFCH3C4W" },
         { name: "Target", note: "Same charger", url: "https://www.target.com/p/anker-charger-140w-4-port-with-digital-display/-/A-94599925" },
-        { name: "Newegg", note: "Same charger", url: "https://www.newegg.com/anker-a2697-corded-electric-usb/p/16J-01W0-009B4" },
         { name: "B&H Photo", note: "Same charger", url: "https://www.bhphotovideo.com/c/product/1907340-REG/anker_a2697j41_140w_4_port_usb_charger.html" }
       ]
     },
