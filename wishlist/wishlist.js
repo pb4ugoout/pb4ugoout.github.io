@@ -344,6 +344,19 @@ window.WISHLIST = {
       ]
     },
 
+    {
+      id: "vflex-starter-kit-lite",
+      name: "Werewolf VFLEX Starter Kit Lite",
+      category: "Tech",
+      priority: "top",
+      image: "https://werewolf.us/cdn/shop/files/P1010324.jpg?v=1788193776&width=800",
+      description: "Three VFLEX units that power almost any DC barrel-jack gadget from a USB-C PD charger or power bank, with the voltage set in an app (3.3V–48V). Comes with 8 barrel-jack adapter cables. Please get this exact kit from Werewolf.",
+      details: ["Exact item: VFLEX Starter Kit Lite", "3 VFLEX bases + 8 adapter cables"],
+      stores: [
+        { name: "Werewolf", price: "$48.00", note: "Official store (maker of VFLEX)", url: "https://werewolf.us/collections/werewolf-products/products/vflex-starter-kit" }
+      ]
+    },
+
     /* ---------- Treats ---------- */
     {
       id: "mentos-fruit",
