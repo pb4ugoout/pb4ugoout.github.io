@@ -1,0 +1,29 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+name Clock
+description A clock in three layers floating one behind another: hours at the back, minutes in the middle, seconds in front, joined by a glowing axle. The hands are streams of light, the seconds a comet sweeping round the front ring, and every minute a ring of light ripples out from the centre (on the hour, a whole sphere). It sways gently so the layers slide past each other.
+type particles
+# uTime wraps back to 0 after this many seconds; every speed in particles.vert is a whole number
+# of turns per period. The time shown comes from uClock, the local time of day.
+period 1256.6370614359172
+default particles 50000
+default point 1
+default gain 1
+default glow 0.8
+default speed 1
+main uColorHour uColorMinute uColorSecond uDepth uSway uSize
+param uColorHour color "Hour colour" #ffb347 "Colour of the hour hand and the hour marks."
+param uColorMinute color "Minute colour" #4cc3ff "Colour of the minute hand and the ripples."
+param uColorSecond color "Second colour" #ff4f9a "Colour of the seconds comet."
+param uColorDial color "Dial colour" #8fa8ff "Colour of the minute ticks, the rim and the axle."
+param uDepth float "Depth" 0 2 0.05 1 "How far apart the three layers float. 0 flattens it into an ordinary clock face."
+param uSway float "Sway" 0 1.5 0.05 0.7 "How much it slowly turns side to side and nods, so the layers slide past each other."
+param uSize float "Size" 0.5 1.3 0.05 1 "Size of the clock."
+param uTilt float "Tilt" -40 40 1 0 "How far the top leans toward you, in degrees."
+param uFlow float "Hand flow" 0 3 0.05 1 "How fast light streams out along the hands."
+param uTail float "Comet tail" 0.2 3 0.05 1 "Length of the seconds comet's tail."
+param uRipple float "Ripples" 0 2 0.05 1 "Brightness of the ring that ripples out each minute, and the sphere on the hour."
+param uMarks float "Marks" 0 2 0.05 1 "Brightness of the hour marks, minute ticks and rim."

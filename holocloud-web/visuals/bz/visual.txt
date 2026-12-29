@@ -1,0 +1,42 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+#   sim <size> <uniform> [warm]     run sim.frag on a size x size state, <uniform> steps a second
+#                                   (the first [warm] steps fast, to get it going)
+name BZ reaction
+description The Belousov-Zhabotinsky reaction in a dish, seen at an angle: bright spots flare up at random on the orange dish and spread as rings that wipe each other out where they meet, while pacemaker spots send out ring after ring; behind each ring the dish fades back to orange. Simulated, so it's never the same twice, and it never runs out.
+type particles
+# uTime wraps back to 0 after this many seconds. Every speed in particles.vert is a whole number
+# of turns per period, so the wrap is invisible. Draws with its own points.frag and tonemap.frag;
+# the chemistry runs in sim.frag.
+period 1256.6370614359172
+sim 512 uRate
+default particles 30000
+default point 1
+default gain 1
+default glow 0.8
+default speed 1
+main uRate uSpots uExcite uTilt uSize uLift
+param uRate float "Reaction speed" 2 60 1 30 "How fast the reaction runs, in steps a second. Slow is closer to the real thing."
+param uSpots float "New spots" 0 60 1 20 "How many spots flare up at random each minute. Pacemakers fire as well."
+param uExcite float "Excitability" 0.7 2 0.05 1 "How easily the reaction spreads (it lowers the Oregonator's f): higher gives wider, faster rings that set each other off more."
+param uTilt float "Tilt" 10 90 1 40 "How far you look down onto the dish, in degrees (90 looks straight down)."
+param uSize float "Size" 0.5 1.3 0.05 1 "Size of the dish."
+param uSpin float "Rotation speed" -3 3 0.05 1 "How fast the dish slowly turns. Negative turns it the other way."
+param uLift float "Wave height" 0 2 0.05 1 "How far the wave fronts rise off the dish."
+param uDots float "Dots" 1000 8000 100 4000 "How many dots make up the dish. Fewer dots, more particles each: brighter and sharper."
+param uSpread float "Particle spread" 0 2 0.05 1 "How widely each dot's particles scatter: lower is sharper, higher is softer."
+param uDish float "Dish" 0 2 0.05 1 "Brightness of the resting (orange-red) dish and its rim."
+param uColorWave color "Wave colour" #3d7bff "Colour of the wave fronts (the oxidised, blue state)."
+param uColorRest color "Dish colour" #ff4a1f "Colour of the resting reaction (the reduced, red state)."
+param uColorRim color "Rim colour" #9fb4c8 "Colour of the dish's rim."
+# The Oregonator's constants (see sim.frag). With uEps 0.1, uF about 2.28 to 2.45 keeps the dish
+# excitable (below ~2.22 it oscillates by itself, above ~2.45 the waves stop spreading); uH, the
+# grid spacing, sets how wide the rings are on the grid (0.2 to 0.4: larger is thinner).
+uniform uEps 0.1
+uniform uQ 0.002
+uniform uF 2.4
+uniform uDv 0.6
+uniform uH 0.4

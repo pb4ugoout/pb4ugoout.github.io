@@ -1,0 +1,30 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+name Ripples
+description A floating disc of dots, like a pond seen at an angle. Raindrops fall onto it one by one, each sending out rings of ripples that spread, cross and fade; the crests catch the light.
+type particles
+# uTime wraps back to 0 after this many seconds. Every speed in particles.vert is a whole number
+# of turns per period, so the wrap is invisible. The raindrops are timed by uClock instead.
+# Draws with its own points.frag and tonemap.frag.
+period 1256.6370614359172
+default particles 50000
+default point 1
+default gain 1
+default glow 0.8
+default speed 1
+main uRain uHeight uWave uTilt uSpin uSize
+param uRain float "Rain" 0.1 3 0.05 0.6 "Raindrops per second."
+param uHeight float "Ripple height" 0 2 0.05 1 "How tall the ripples are."
+param uWave float "Ripple speed" 0.3 2 0.05 1 "How fast the rings spread out."
+param uTilt float "Tilt" 10 80 1 32 "How far you look down onto the disc, in degrees."
+param uSpin float "Rotation speed" -3 3 0.05 1 "How fast the disc slowly turns. Negative turns it the other way."
+param uSize float "Size" 0.5 1.3 0.05 1 "Size of the disc."
+param uDots float "Dots" 1000 8000 100 4000 "How many dots make up the disc. Fewer dots, more particles each: brighter and sharper."
+param uSpread float "Particle spread" 0 2 0.05 1 "How widely each dot's particles scatter: lower is sharper, higher is softer."
+param uDrops float "Raindrops" 0 2 0.05 1 "Brightness of the falling raindrops."
+param uColorWater color "Water colour" #2a4dff "Colour of the still surface."
+param uColorCrest color "Crest colour" #7fe8ff "Colour of the ripple crests."
+param uColorDrop color "Raindrop colour" #d8f6ff "Colour of the falling raindrops."

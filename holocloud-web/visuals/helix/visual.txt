@@ -1,0 +1,31 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+name DNA helix
+description A double helix turning slowly: two glowing backbone strands twisted round each other, with the wide and narrow grooves of real DNA, joined by base-pair rungs coloured by pair (A with T, G with C). A soft glow travels up the strands.
+type particles
+# uTime wraps back to 0 after this many seconds. Every speed in particles.vert is a whole number
+# of turns per period, so the wrap is invisible. Draws with its own points.frag and tonemap.frag.
+period 1256.6370614359172
+default particles 50000
+default point 1
+default gain 1
+default glow 0.8
+default speed 1
+main uSpin uTurns uWidth uSize uColorStrand uPulse
+param uColorStrand color "Strand colour" #4cc3ff "Colour of the two backbone strands."
+param uColorA color "A colour" #ff4f78 "Adenine, which pairs with thymine."
+param uColorT color "T colour" #ffc94d "Thymine, which pairs with adenine."
+param uColorG color "G colour" #4dff9a "Guanine, which pairs with cytosine."
+param uColorC color "C colour" #8a6bff "Cytosine, which pairs with guanine."
+param uSpin float "Rotation speed" -3 3 0.05 1 "How fast it turns. At 1, once every 25 seconds. Negative turns it the other way."
+param uTurns float "Twists" 1 4 0.1 2 "How many full twists show from top to bottom."
+param uWidth float "Width" 0.5 1.6 0.05 1.15 "How wide the helix is."
+param uSize float "Size" 0.5 1.3 0.05 1 "Size of the whole thing."
+param uGroove float "Groove" 0 1 0.05 0.75 "How far apart the strands sit round the helix. 1 spaces them evenly; lower brings them closer on one side, opening the wide and narrow grooves of real DNA."
+param uRungs float "Rungs" 0 2 0.05 1 "Brightness of the base-pair rungs."
+param uPulse float "Glow" 0 2 0.05 0.7 "Brightness of the glow travelling up the strands."
+param uTilt float "Tilt" -40 40 1 14 "How far the top leans toward you, in degrees."
+param uSway float "Sway" 0 1 0.05 0.4 "How much it slowly rocks."

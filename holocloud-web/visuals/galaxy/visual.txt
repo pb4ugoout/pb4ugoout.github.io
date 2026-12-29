@@ -1,0 +1,29 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+name Galaxy
+description A spiral galaxy floating at a tilt: a warm core, blue arms dotted with pink star-forming knots, and a few nearby stars around it. Inner stars orbit faster than outer ones while the arm pattern turns slowly, so stars stream through the arms, as in a real galaxy.
+type particles
+# uTime wraps back to 0 after this many seconds. Every speed in particles.vert is a whole number
+# of turns per period, so the wrap is invisible. Draws with its own points.frag and tonemap.frag.
+period 1256.6370614359172
+default particles 60000
+default point 1
+default gain 0.75
+default glow 0.8
+default speed 1
+main uColorArms uColorCore uArms uTilt uSpin uSize
+param uColorArms color "Arm colour" #5d8bff "Colour of the young stars in the disc and arms."
+param uColorCore color "Core colour" #ffc77a "Colour of the old stars in the core and inner disc."
+param uColorKnots color "Knot colour" #ff4f9a "Colour of the star-forming knots along the arms."
+param uArms float "Arms" 1 4 1 2 "How many spiral arms."
+param uTilt float "Tilt" 0 85 1 62 "How far it's tipped away from face-on, in degrees. 0 looks straight down on it, 85 is nearly edge-on."
+param uSpin float "Rotation speed" 0 3 0.05 1 "How fast the stars orbit and the arm pattern turns. At 1, the outer stars go round in about 4 minutes."
+param uSize float "Size" 0.4 1.3 0.05 1 "Size of the galaxy."
+param uPitch float "Arm winding" 8 35 1 15 "How tightly the arms wind, as their angle in degrees. Lower winds them round more times."
+param uWidth float "Arm width" 0.3 2 0.05 1 "How wide the arms are."
+param uCore float "Core brightness" 0 2 0.05 1 "Brightness of the central bulge."
+param uKnots float "Knots" 0 2 0.05 1 "Brightness of the pink star-forming knots."
+param uSway float "Sway" 0 1 0.05 0.5 "How much it slowly rocks, showing it from changing angles."

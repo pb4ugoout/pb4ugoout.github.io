@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holocloud</title>
+<link rel="stylesheet" href="web/style.css">
+<link rel="stylesheet" href="web/share.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <h1>Holocloud</h1>
+  </div>
+  <div class="top-status">
+    <span id="pill" class="pill">Connecting…</span>
+    <span id="clock" class="muted"></span>
+  </div>
+</header>
+
+<main>
+<p class="share-note muted">Runs entirely in your browser: play with anything, it only changes what you see. <a href="../holocloud-preview/" target="_blank">Open the big preview</a> next to this page and it follows along.</p>
+  <section class="card" aria-labelledby="display-h">
+    <div class="card-head">
+      <h2 id="display-h">Display</h2>
+      <span id="sync" class="muted small"></span>
+    </div>
+    <div class="segmented" role="radiogroup" aria-label="Display mode">
+      <button type="button" role="radio" data-mode="schedule">Follow schedule</button>
+      <button type="button" role="radio" data-mode="on">Always on</button>
+      <button type="button" role="radio" data-mode="off">Off</button>
+    </div>
+    <dl class="facts">
+      <div><dt>Status</dt><dd id="f-status">–</dd></div>
+      <div><dt>Room light</dt><dd id="f-lux">–</dd></div>
+      <div><dt>Brightness</dt><dd id="f-bright">–</dd></div>
+      <div><dt>Backlight</dt><dd id="f-backlight">–</dd></div>
+    </dl>
+  </section>
+
+  <section class="card" aria-labelledby="visual-h">
+    <div class="card-head">
+      <h2 id="visual-h">Visual</h2>
+      <span id="fps" class="muted small"></span>
+    </div>
+    <div class="visual-layout">
+      <div class="preview-wrap">
+        <canvas id="preview" aria-label="Live preview of the visual"></canvas>
+        <p class="muted small center">Live preview, round like the screen</p>
+      </div>
+      <div class="visual-controls">
+        <label class="field">
+          <span>Visual</span>
+          <select id="visual-select"></select>
+        </label>
+        <p id="visual-desc" class="muted"></p>
+        <div id="params"></div>
+        <div class="looks">
+          <div class="looks-actions">
+            <button type="button" id="save-look" class="btn-quiet">Save look…</button>
+            <button type="button" id="reset-visual" class="btn-quiet">Reset to defaults</button>
+            <span id="changed-note" class="muted small"></span>
+          </div>
+          <div id="looks-list" class="looks-list" aria-label="Saved looks"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sched-h">
+    <div class="card-head"><h2 id="sched-h">Schedule</h2></div>
+    <p class="muted">When "Follow schedule" is on, the visual shows during these hours and the backlight switches off outside them.</p>
+    <div class="days" id="days" role="group" aria-label="Days"></div>
+    <div class="row">
+      <label class="field"><span>On at</span><input type="time" id="on-time" required></label>
+      <label class="field"><span>Off at</span><input type="time" id="off-time" required></label>
+    </div>
+    <p class="muted small">Set the same time for both to show all day. Overnight works too, e.g. 20:00 to 02:00.</p>
+  </section>
+
+  <section class="card" aria-labelledby="light-h">
+    <div class="card-head"><h2 id="light-h">Brightness</h2></div>
+    <p class="muted" id="light-intro"></p>
+    <div id="light-auto">
+      <div class="slider">
+        <label for="min-b">In a dark room</label>
+        <input type="range" id="min-b" min="0" max="1" step="0.01">
+        <output for="min-b" id="min-b-out"></output>
+      </div>
+      <div class="slider">
+        <label for="max-b">In a bright room</label>
+        <input type="range" id="max-b" min="0" max="1" step="0.01">
+        <output for="max-b" id="max-b-out"></output>
+      </div>
+      <div class="row">
+        <label class="field"><span>Dark room is (lux)</span><input type="number" id="dark-lux" min="0.1" step="any"></label>
+        <label class="field"><span>Bright room is (lux)</span><input type="number" id="bright-lux" min="0.1" step="any"></label>
+      </div>
+      <div class="slider">
+        <label for="smooth">Smoothing</label>
+        <input type="range" id="smooth" min="0.5" max="60" step="0.5">
+        <output for="smooth" id="smooth-out"></output>
+      </div>
+    </div>
+    <div class="slider" id="fixed-wrap">
+      <label for="fixed-b">Brightness without a sensor</label>
+      <input type="range" id="fixed-b" min="0" max="1" step="0.01">
+      <output for="fixed-b" id="fixed-b-out"></output>
+    </div>
+  </section>
+
+  <section class="card" id="wifi-card" aria-labelledby="wifi-h" hidden>
+    <div class="card-head"><h2 id="wifi-h">Wi-Fi</h2></div>
+    <div id="wifi-normal">
+      <p id="wifi-now" class="muted"></p>
+      <button type="button" id="wifi-switch" class="btn-quiet">Switch network…</button>
+    </div>
+    <form id="wifi-form" class="wifi-form" hidden>
+      <div class="wifi-pick-head">
+        <p class="muted">Pick the network the Holocloud should join.</p>
+        <button type="button" id="wifi-scan" class="btn-quiet">Rescan networks</button>
+      </div>
+      <p id="wifi-scanning" class="muted" hidden>Looking for networks. Your phone drops off the Holocloud
+        network for about 20 seconds; if this page doesn't come back, join it again.</p>
+      <p id="wifi-err" class="error" role="alert"></p>
+      <div id="wifi-list" class="wifi-list" role="radiogroup" aria-label="Networks"></div>
+      <label class="field" id="wifi-ssid-wrap" hidden><span>Network name</span>
+        <input id="wifi-ssid" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32"></label>
+      <label class="field" id="wifi-pw-wrap"><span>Password</span>
+        <input type="password" id="wifi-pw" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="63"></label>
+      <label class="check" id="wifi-show-wrap"><input type="checkbox" id="wifi-show"> Show password</label>
+      <button type="submit" class="btn" id="wifi-join">Join</button>
+    </form>
+    <p id="wifi-after" class="muted" hidden></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="host" class="muted small"></span>
+  <button type="button" id="auth-btn" class="btn-quiet"></button>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="login">
+  <form method="dialog" id="login-form">
+    <h2>Sign in</h2>
+    <p class="muted">Changing settings needs the password set on the Pi.</p>
+    <label class="field"><span>Password</span><input type="password" id="pw" autocomplete="current-password" required></label>
+    <p id="login-err" class="error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-quiet" id="login-cancel">Cancel</button>
+      <button type="submit" class="btn">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="web/config.js"></script>
+<script src="web/holo-engine.js"></script>
+<script src="web/share.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>

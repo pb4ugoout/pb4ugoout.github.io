@@ -1,0 +1,4 @@
+/* The shared web UI has no Pi, so only the Visual card shows. app.js still fills in the rest. */
+main > section:not([aria-labelledby="visual-h"]), .top-status, .foot { display: none !important; }
+.share-note { margin: 0; }
+.share-note a { color: var(--accent); }

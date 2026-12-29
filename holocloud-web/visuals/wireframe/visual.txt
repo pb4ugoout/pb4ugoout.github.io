@@ -1,0 +1,33 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+name Wireframe
+description Two old-school wireframe solids, one inside the other, tumbling opposite ways in the dark. Every few seconds each one's eight triangles twist together, Buckminster Fuller's "jitterbug", morphing it through icosahedron, cuboctahedron, octahedron and tetrahedron. The inner one is half a cycle behind, so they're always different shapes.
+type particles
+# uTime wraps back to 0 after this many seconds. particles.vert only uses whole numbers of shape
+# changes and turns per period, so the wrap is invisible. Draws with its own points.frag and
+# tonemap.frag so the corners take the highlight colour and the lines don't.
+period 1256.6370614359172
+default particles 40000
+default point 1
+default gain 0.65
+default glow 0.6
+default speed 1
+#   group "<tab name>" <setting or uniform> ...   a tab of controls in the web UI, one per part
+group "Outer" uColorDeep uSize uMorph uSpin uThick
+group "Inner" uColorInner uInner uMorphInner uSpinInner uThickInner
+param uColorDeep color "Line colour" #22c8ff "Colour of the lines."
+param uColorInner color "Line colour" #ff3cac "Colour of the inner solid's lines."
+param uColorHigh color "Highlight" #d8f6ff "Colour of the corners."
+param uSize float "Size" 0.3 1.2 0.05 0.75 "Size of the outer solid."
+param uInner float "Size" 0 0.9 0.05 0.5 "Size of the inner solid, compared with the outer. 0 hides it."
+param uMorph float "Morph speed" 0 3 0.05 1 "How often it moves to the next shape. At 1, about every 10 seconds; at 0 it holds still."
+param uSpin float "Rotation speed" 0 3 0.05 1 "How fast it tumbles, side to side."
+param uThick float "Line thickness" 0 1 0.05 0.1 "How thick and soft the lines are. 0 is a crisp one-pixel line; Speck size also thickens them."
+param uMorphInner float "Morph speed" 0 3 0.05 1 "How often it moves to the next shape. At 1, about every 10 seconds; at 0 it holds still."
+param uSpinInner float "Rotation speed" 0 3 0.05 1 "How fast it tumbles, head over heels, the opposite way to the outer solid."
+param uThickInner float "Line thickness" 0 1 0.05 0.1 "How thick and soft the lines are. 0 is a crisp one-pixel line."
+param uDepth float "Depth fade" 0 1 0.05 0.5 "How much dimmer the far side is, which helps show which way it's turning."
+param uCorner float "Corner glow" 0 2 0.05 1 "How brightly the corners glow in the highlight colour."

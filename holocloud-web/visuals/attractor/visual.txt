@@ -1,0 +1,41 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   param <uniform> choice "<label>" <default> "<option>|<option>|..." ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+#   seeds <uniform> <blocks>        seeds.bin holds this many blocks; the uniform picks one
+#   uniform <uniform> <values>      a fixed value
+# This visual brings its own particles: seeds.bin, which make_seeds.py writes (`make` runs it).
+name Attractor
+description A strange attractor: the path of a simple set of equations that never repeats itself and never settles, traced in faint light with bright pulses racing along it. Pick from five: the Lorenz butterfly, the Aizawa's apple-like ball, the Thomas's knotted lattice, the Halvorsen's three-armed swirl and the Rössler's spiral with its folding spike.
+type particles
+# uTime wraps back to 0 after this many seconds. Every speed in particles.vert is a whole number
+# of turns per period, so the wrap is invisible. Draws with its own points.frag and tonemap.frag.
+period 1256.6370614359172
+default particles 60000
+default point 1
+default gain 1
+default glow 0.8
+default speed 1
+main uShape uColorA uColorB uColorPulse uPulses uFlow uSpin
+seeds uShape 5
+param uShape choice "Attractor" 0 "Lorenz|Aizawa|Thomas|Halvorsen|Rössler" "Which attractor to draw."
+param uColorA color "Left colour" #2a7bff "Colour of the path on the left."
+param uColorB color "Right colour" #b04dff "Colour of the path on the right."
+param uColorPulse color "Pulse colour" #a8fff0 "Colour of the pulses racing along the path."
+param uPulses float "Pulses" 0 400 10 150 "How many pulses of light run along the path at once (0 for none)."
+param uFlow float "Pulse speed" 0 3 0.05 1 "How fast the pulses race along the path."
+param uTail float "Pulse length" 0.2 3 0.05 1 "How long the pulses' tails are."
+param uBright float "Pulse brightness" 0 2 0.05 1 "How bright the pulses are."
+param uTrail float "Path" 0 2 0.05 1 "Brightness of the faint path the pulses run along."
+param uSpin float "Rotation speed" 0 3 0.05 1 "How fast it turns. At 1, about once a minute and a half."
+param uTilt float "Tilt" -40 40 1 12 "How far it leans toward you, in degrees."
+param uSize float "Size" 0.4 1.4 0.05 1 "Size of the attractor."
+# --- data: path lengths, written by make_seeds.py --lengths; don't edit by hand
+uniform uPathLen[0] 873.14
+uniform uPathLen[1] 1024.78
+uniform uPathLen[2] 609.54
+uniform uPathLen[3] 946.59
+uniform uPathLen[4] 990.52
+# --- end of data

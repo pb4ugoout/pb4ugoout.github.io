@@ -1,0 +1,33 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI; the rest go under
+#                                   "More settings". Without a main line, all are shown.
+name Murmur
+description A slowly turning hollow ball of dust where short, crisp creases keep fading in and out on their own, in loose waves, like Apple's setup cloud. Every slider's middle (0) is the tuned look.
+type particles
+# uTime wraps back to 0 after this many seconds. 400 x pi makes every motion in
+# particles.vert line up again exactly, so the wrap is invisible.
+period 1256.6370614359172
+default particles 54000
+default point 1
+default gain 0.9
+default glow 0.15
+default speed 1
+main uColorDeep uColorDust uScale speed glow
+param uColorDeep color "Ink colour" #0b4fe0 "Colour of the vivid specks that make up the creases."
+param uColorTeal color "Ink second colour" #14b4c4 "Some ink specks lean toward this colour instead, so they vary in shade."
+param uColorHigh color "Ink highlight" #3d9bff "Colour where those specks pile up thickest."
+param uColorDust color "Dust colour" #616b7e "Colour of the paler, coarser loose specks."
+param uCrumple float "Crumple" -1 1 0.05 0 "How sharply each crease folds in. Higher gives deeper, crisper folds."
+param uFolds float "Folds per crease" -1 1 0.05 0 "How many lines make up each crease. Lower gives one simple line, higher gives several."
+param uScatter float "Distance from surface" -1 1 0.05 0 "How far loose specks float off the ball's surface. Lower gives a thin, tight shell."
+param uClump float "Creases" -1 1 0.05 0 "How many creases show at once."
+param uWide float "Haze currents" -1 1 0.05 0 "How patchy the loose specks are. Lower is even all over, higher leaves wide empty stretches."
+param uHollow float "Hollow centre" -1 1 0.05 0 "How empty the middle is. Higher keeps specks outside the shell, lower lets more drift inside."
+param uVariety float "Colour variety" -1 1 0.05 0 "How many ink specks lean toward the second colour. Lower is all one shade."
+param uDust float "Dust" -1 1 0.05 0 "Brightness of the paler, coarser specks."
+param uScale float "Size" -1 1 0.05 0 "Size of the ball."
+param uSpin float "Spin speed" -1 1 0.05 0 "How fast the whole ball turns."
+param uFlow float "Drift speed" -1 1 0.05 0 "How fast specks flow around the ball and creases come and go. Doesn't change the spin."

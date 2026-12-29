@@ -1,0 +1,40 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   main <setting or uniform> ...        the controls shown up front in the web UI
+#   group "<tab>" <setting or uniform> ... a tab of controls for one part
+name Armillary
+description Glowing rings nested in a gimbal, each pivoting inside the one around it at its own pace, with bright streaks sliding round them. Every so often they all swing flat into one plane together, then tumble apart again.
+type particles
+# uTime wraps back to 0 after this many seconds. Every speed in particles.vert is a whole number
+# of turns per period, so the wrap is invisible. Draws with its own points.frag and tonemap.frag.
+period 1256.6370614359172
+default particles 40000
+default point 1
+default gain 1
+default glow 0.8
+default speed 1
+main uRings uSpeed uStreaks uSize
+group "Ring 1" uColor1 uTurns1
+group "Ring 2" uColor2 uTurns2
+group "Ring 3" uColor3 uTurns3
+group "Ring 4" uColor4 uTurns4
+param uColor1 color "Colour" #2fa8ff
+param uColor2 color "Colour" #8f5bff
+param uColor3 color "Colour" #ff4fa0
+param uColor4 color "Colour" #ffb347
+param uTurns1 float "Turns" -4 4 1 1 "How many times this ring turns in its pivots for each beat of the rotation speed. Negative turns the other way, 0 holds it still in the ring around it. Whole numbers keep the moments when all the rings line up."
+param uTurns2 float "Turns" -4 4 1 -2 "How many times this ring turns in its pivots for each beat of the rotation speed. Negative turns the other way, 0 holds it still in the ring around it."
+param uTurns3 float "Turns" -4 4 1 3 "How many times this ring turns in its pivots for each beat of the rotation speed. Negative turns the other way, 0 holds it still in the ring around it."
+param uTurns4 float "Turns" -4 4 1 -1 "How many times this ring turns in its pivots for each beat of the rotation speed. Negative turns the other way, 0 holds it still in the ring around it."
+param uRings float "Rings" 1 4 1 4 "How many rings."
+param uSpeed float "Rotation speed" 0 3 0.05 1 "How fast the rings turn. At 1, they all line up about every 80 seconds."
+param uStreaks float "Streaks" 0 2 0.05 1 "Brightness of the streaks sliding round the rings."
+param uStreakSpeed float "Streak speed" 0 3 0.05 1 "How fast the streaks slide round."
+param uTail float "Streak length" 0.2 3 0.05 1 "Length of the streaks' tails."
+param uThick float "Ring thickness" 0.2 3 0.05 1 "How thick the rings are."
+param uSize float "Size" 0.4 1.3 0.05 1 "Size of the whole thing."
+param uTilt float "Tilt" -40 40 1 18 "How far it leans toward you, in degrees."
+param uCore float "Centre" 0 2 0.05 0.8 "Brightness of the glowing ball at the centre."
+param uColorCore color "Centre colour" #fff1cf

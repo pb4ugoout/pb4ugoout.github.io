@@ -1,0 +1,335 @@
+# Visual description, read by both the renderer and the web UI.
+# Lines: name, description, type (particles or fragment), period, default <setting> <value>,
+#   param <uniform> float "<label>" <min> <max> <step> <default> ["<help text>"]
+#   param <uniform> color "<label>" <#rrggbb> ["<help text>"]
+#   param <uniform> choice "<label>" <default> "<option>|<option>|..." ["<help text>"]
+#   main <setting or uniform> ...   the controls shown up front in the web UI
+#   uniform <uniform> <values>      a fixed value (here, the data make_data.py writes)
+name Atom
+description An atom with its electrons on their real shells round a nucleus of the right number of protons and neutrons, its atomic number and symbol floating in opposite corners. It works through the periodic table, all 118 elements in turn, the electrons flying off and the next atom building in, or holds the one you pick.
+type particles
+# uTime wraps back to 0 after this many seconds; every speed in particles.vert is a whole number
+# of turns per period. Which element shows comes from uClock, so the cycle runs on unbroken.
+period 1256.6370614359172
+default particles 50000
+default point 1
+default gain 1
+default glow 0.8
+default speed 1
+main uElement uHold uSpin uTurn uSize uSpread uLabel
+param uElement choice "Element" 0 "Cycle through them all|1 H, Hydrogen|2 He, Helium|3 Li, Lithium|4 Be, Beryllium|5 B, Boron|6 C, Carbon|7 N, Nitrogen|8 O, Oxygen|9 F, Fluorine|10 Ne, Neon|11 Na, Sodium|12 Mg, Magnesium|13 Al, Aluminium|14 Si, Silicon|15 P, Phosphorus|16 S, Sulfur|17 Cl, Chlorine|18 Ar, Argon|19 K, Potassium|20 Ca, Calcium|21 Sc, Scandium|22 Ti, Titanium|23 V, Vanadium|24 Cr, Chromium|25 Mn, Manganese|26 Fe, Iron|27 Co, Cobalt|28 Ni, Nickel|29 Cu, Copper|30 Zn, Zinc|31 Ga, Gallium|32 Ge, Germanium|33 As, Arsenic|34 Se, Selenium|35 Br, Bromine|36 Kr, Krypton|37 Rb, Rubidium|38 Sr, Strontium|39 Y, Yttrium|40 Zr, Zirconium|41 Nb, Niobium|42 Mo, Molybdenum|43 Tc, Technetium|44 Ru, Ruthenium|45 Rh, Rhodium|46 Pd, Palladium|47 Ag, Silver|48 Cd, Cadmium|49 In, Indium|50 Sn, Tin|51 Sb, Antimony|52 Te, Tellurium|53 I, Iodine|54 Xe, Xenon|55 Cs, Caesium|56 Ba, Barium|57 La, Lanthanum|58 Ce, Cerium|59 Pr, Praseodymium|60 Nd, Neodymium|61 Pm, Promethium|62 Sm, Samarium|63 Eu, Europium|64 Gd, Gadolinium|65 Tb, Terbium|66 Dy, Dysprosium|67 Ho, Holmium|68 Er, Erbium|69 Tm, Thulium|70 Yb, Ytterbium|71 Lu, Lutetium|72 Hf, Hafnium|73 Ta, Tantalum|74 W, Tungsten|75 Re, Rhenium|76 Os, Osmium|77 Ir, Iridium|78 Pt, Platinum|79 Au, Gold|80 Hg, Mercury|81 Tl, Thallium|82 Pb, Lead|83 Bi, Bismuth|84 Po, Polonium|85 At, Astatine|86 Rn, Radon|87 Fr, Francium|88 Ra, Radium|89 Ac, Actinium|90 Th, Thorium|91 Pa, Protactinium|92 U, Uranium|93 Np, Neptunium|94 Pu, Plutonium|95 Am, Americium|96 Cm, Curium|97 Bk, Berkelium|98 Cf, Californium|99 Es, Einsteinium|100 Fm, Fermium|101 Md, Mendelevium|102 No, Nobelium|103 Lr, Lawrencium|104 Rf, Rutherfordium|105 Db, Dubnium|106 Sg, Seaborgium|107 Bh, Bohrium|108 Hs, Hassium|109 Mt, Meitnerium|110 Ds, Darmstadtium|111 Rg, Roentgenium|112 Cn, Copernicium|113 Nh, Nihonium|114 Fl, Flerovium|115 Mc, Moscovium|116 Lv, Livermorium|117 Ts, Tennessine|118 Og, Oganesson" "Which element to show, or cycle through all 118 in order."
+param uHold float "Time per element" 3 60 1 8 "How many seconds each element shows for when cycling."
+param uSpin float "Electron speed" 0 3 0.05 1 "How fast the electrons go round. Inner shells go faster."
+param uTurn float "Rotation speed" 0 3 0.05 1 "How fast the whole atom slowly turns."
+param uSize float "Size" 0.5 1.3 0.05 1 "Size of the atom."
+param uSpread float "Particle spread" 0 2 0.05 1 "How widely each electron's and nucleon's particles scatter: lower is sharper, higher is softer. The orbit rings and label stay as they are."
+param uLabel float "Label" 0 2 0.05 1 "Brightness of the symbol and atomic number (0 hides them)."
+param uNucleus float "Nucleus size" 0.5 2 0.05 1 "How big the nucleus is drawn."
+param uOrbits float "Orbits" 0 2 0.05 1 "Brightness of the orbit rings."
+param uColorElectron color "Electron colour" #4cffd9
+param uColorOrbit color "Orbit colour" #2f6bff
+param uColorProton color "Proton colour" #ff5a4f
+param uColorNeutron color "Neutron colour" #7f9cff
+param uColorLabel color "Label colour" #e8f4ff
+# --- data: written by make_data.py, don't edit by hand
+# per element: shells K-N, shells O-Q, symbol letters, mass number
+# 1 H: 1, 0 neutrons
+uniform uElem[0] 1 0 7 1
+# 2 He: 2, 2 neutrons
+uniform uElem[1] 2 0 167 4
+# 3 Li: 2-1, 4 neutrons
+uniform uElem[2] 66 0 299 7
+# 4 Be: 2-2, 5 neutrons
+uniform uElem[3] 130 0 161 9
+# 5 B: 2-3, 6 neutrons
+uniform uElem[4] 194 0 1 11
+# 6 C: 2-4, 6 neutrons
+uniform uElem[5] 258 0 2 12
+# 7 N: 2-5, 7 neutrons
+uniform uElem[6] 322 0 13 14
+# 8 O: 2-6, 8 neutrons
+uniform uElem[7] 386 0 14 16
+# 9 F: 2-7, 10 neutrons
+uniform uElem[8] 450 0 5 19
+# 10 Ne: 2-8, 10 neutrons
+uniform uElem[9] 514 0 173 20
+# 11 Na: 2-8-1, 12 neutrons
+uniform uElem[10] 4610 0 45 23
+# 12 Mg: 2-8-2, 12 neutrons
+uniform uElem[11] 8706 0 236 24
+# 13 Al: 2-8-3, 14 neutrons
+uniform uElem[12] 12802 0 384 27
+# 14 Si: 2-8-4, 14 neutrons
+uniform uElem[13] 16898 0 306 28
+# 15 P: 2-8-5, 16 neutrons
+uniform uElem[14] 20994 0 15 31
+# 16 S: 2-8-6, 16 neutrons
+uniform uElem[15] 25090 0 18 32
+# 17 Cl: 2-8-7, 18 neutrons
+uniform uElem[16] 29186 0 386 35
+# 18 Ar: 2-8-8, 22 neutrons
+uniform uElem[17] 33282 0 576 40
+# 19 K: 2-8-8-1, 20 neutrons
+uniform uElem[18] 295426 0 10 39
+# 20 Ca: 2-8-8-2, 20 neutrons
+uniform uElem[19] 557570 0 34 40
+# 21 Sc: 2-8-9-2, 24 neutrons
+uniform uElem[20] 561666 0 114 45
+# 22 Ti: 2-8-10-2, 26 neutrons
+uniform uElem[21] 565762 0 307 48
+# 23 V: 2-8-11-2, 28 neutrons
+uniform uElem[22] 569858 0 21 51
+# 24 Cr: 2-8-13-1, 28 neutrons
+uniform uElem[23] 315906 0 578 52
+# 25 Mn: 2-8-13-2, 30 neutrons
+uniform uElem[24] 578050 0 460 55
+# 26 Fe: 2-8-14-2, 30 neutrons
+uniform uElem[25] 582146 0 165 56
+# 27 Co: 2-8-15-2, 32 neutrons
+uniform uElem[26] 586242 0 482 59
+# 28 Ni: 2-8-16-2, 30 neutrons
+uniform uElem[27] 590338 0 301 58
+# 29 Cu: 2-8-18-1, 34 neutrons
+uniform uElem[28] 336386 0 674 63
+# 30 Zn: 2-8-18-2, 34 neutrons
+uniform uElem[29] 598530 0 473 64
+# 31 Ga: 2-8-18-3, 38 neutrons
+uniform uElem[30] 860674 0 38 69
+# 32 Ge: 2-8-18-4, 42 neutrons
+uniform uElem[31] 1122818 0 166 74
+# 33 As: 2-8-18-5, 42 neutrons
+uniform uElem[32] 1384962 0 608 75
+# 34 Se: 2-8-18-6, 46 neutrons
+uniform uElem[33] 1647106 0 178 80
+# 35 Br: 2-8-18-7, 44 neutrons
+uniform uElem[34] 1909250 0 577 79
+# 36 Kr: 2-8-18-8, 48 neutrons
+uniform uElem[35] 2171394 0 586 84
+# 37 Rb: 2-8-18-8-1, 48 neutrons
+uniform uElem[36] 2171394 1 81 85
+# 38 Sr: 2-8-18-8-2, 50 neutrons
+uniform uElem[37] 2171394 2 594 88
+# 39 Y: 2-8-18-9-2, 50 neutrons
+uniform uElem[38] 2433538 2 24 89
+# 40 Zr: 2-8-18-10-2, 50 neutrons
+uniform uElem[39] 2695682 2 601 90
+# 41 Nb: 2-8-18-12-1, 52 neutrons
+uniform uElem[40] 3219970 1 77 93
+# 42 Mo: 2-8-18-13-1, 56 neutrons
+uniform uElem[41] 3482114 1 492 98
+# 43 Tc: 2-8-18-13-2, 55 neutrons
+uniform uElem[42] 3482114 2 115 98
+# 44 Ru: 2-8-18-15-1, 58 neutrons
+uniform uElem[43] 4006402 1 689 102
+# 45 Rh: 2-8-18-16-1, 58 neutrons
+uniform uElem[44] 4268546 1 273 103
+# 46 Pd: 2-8-18-18, 60 neutrons
+uniform uElem[45] 4792834 0 143 106
+# 47 Ag: 2-8-18-18-1, 60 neutrons
+uniform uElem[46] 4792834 1 224 107
+# 48 Cd: 2-8-18-18-2, 66 neutrons
+uniform uElem[47] 4792834 2 130 114
+# 49 In: 2-8-18-18-3, 66 neutrons
+uniform uElem[48] 4792834 3 456 115
+# 50 Sn: 2-8-18-18-4, 70 neutrons
+uniform uElem[49] 4792834 4 466 120
+# 51 Sb: 2-8-18-18-5, 70 neutrons
+uniform uElem[50] 4792834 5 82 121
+# 52 Te: 2-8-18-18-6, 78 neutrons
+uniform uElem[51] 4792834 6 179 130
+# 53 I: 2-8-18-18-7, 74 neutrons
+uniform uElem[52] 4792834 7 8 127
+# 54 Xe: 2-8-18-18-8, 78 neutrons
+uniform uElem[53] 4792834 8 183 132
+# 55 Cs: 2-8-18-18-8-1, 78 neutrons
+uniform uElem[54] 4792834 72 610 133
+# 56 Ba: 2-8-18-18-8-2, 82 neutrons
+uniform uElem[55] 4792834 136 33 138
+# 57 La: 2-8-18-18-9-2, 82 neutrons
+uniform uElem[56] 4792834 137 43 139
+# 58 Ce: 2-8-18-19-9-2, 82 neutrons
+uniform uElem[57] 5054978 137 162 140
+# 59 Pr: 2-8-18-21-8-2, 82 neutrons
+uniform uElem[58] 5579266 136 591 141
+# 60 Nd: 2-8-18-22-8-2, 82 neutrons
+uniform uElem[59] 5841410 136 141 142
+# 61 Pm: 2-8-18-23-8-2, 84 neutrons
+uniform uElem[60] 6103554 136 431 145
+# 62 Sm: 2-8-18-24-8-2, 90 neutrons
+uniform uElem[61] 6365698 136 434 152
+# 63 Eu: 2-8-18-25-8-2, 90 neutrons
+uniform uElem[62] 6627842 136 676 153
+# 64 Gd: 2-8-18-25-9-2, 94 neutrons
+uniform uElem[63] 6627842 137 134 158
+# 65 Tb: 2-8-18-27-8-2, 94 neutrons
+uniform uElem[64] 7152130 136 83 159
+# 66 Dy: 2-8-18-28-8-2, 98 neutrons
+uniform uElem[65] 7414274 136 803 164
+# 67 Ho: 2-8-18-29-8-2, 98 neutrons
+uniform uElem[66] 7676418 136 487 165
+# 68 Er: 2-8-18-30-8-2, 98 neutrons
+uniform uElem[67] 7938562 136 580 166
+# 69 Tm: 2-8-18-31-8-2, 100 neutrons
+uniform uElem[68] 8200706 136 435 169
+# 70 Yb: 2-8-18-32-8-2, 104 neutrons
+uniform uElem[69] 8462850 136 88 174
+# 71 Lu: 2-8-18-32-9-2, 104 neutrons
+uniform uElem[70] 8462850 137 683 175
+# 72 Hf: 2-8-18-32-10-2, 108 neutrons
+uniform uElem[71] 8462850 138 199 180
+# 73 Ta: 2-8-18-32-11-2, 108 neutrons
+uniform uElem[72] 8462850 139 51 181
+# 74 W: 2-8-18-32-12-2, 110 neutrons
+uniform uElem[73] 8462850 140 22 184
+# 75 Re: 2-8-18-32-13-2, 112 neutrons
+uniform uElem[74] 8462850 141 177 187
+# 76 Os: 2-8-18-32-14-2, 116 neutrons
+uniform uElem[75] 8462850 142 622 192
+# 77 Ir: 2-8-18-32-15-2, 116 neutrons
+uniform uElem[76] 8462850 143 584 193
+# 78 Pt: 2-8-18-32-17-1, 117 neutrons
+uniform uElem[77] 8462850 81 655 195
+# 79 Au: 2-8-18-32-18-1, 118 neutrons
+uniform uElem[78] 8462850 82 672 197
+# 80 Hg: 2-8-18-32-18-2, 122 neutrons
+uniform uElem[79] 8462850 146 231 202
+# 81 Tl: 2-8-18-32-18-3, 124 neutrons
+uniform uElem[80] 8462850 210 403 205
+# 82 Pb: 2-8-18-32-18-4, 126 neutrons
+uniform uElem[81] 8462850 274 79 208
+# 83 Bi: 2-8-18-32-18-5, 126 neutrons
+uniform uElem[82] 8462850 338 289 209
+# 84 Po: 2-8-18-32-18-6, 125 neutrons
+uniform uElem[83] 8462850 402 495 209
+# 85 At: 2-8-18-32-18-7, 125 neutrons
+uniform uElem[84] 8462850 466 640 210
+# 86 Rn: 2-8-18-32-18-8, 136 neutrons
+uniform uElem[85] 8462850 530 465 222
+# 87 Fr: 2-8-18-32-18-8-1, 136 neutrons
+uniform uElem[86] 8462850 4626 581 223
+# 88 Ra: 2-8-18-32-18-8-2, 138 neutrons
+uniform uElem[87] 8462850 8722 49 226
+# 89 Ac: 2-8-18-32-18-9-2, 138 neutrons
+uniform uElem[88] 8462850 8786 96 227
+# 90 Th: 2-8-18-32-18-10-2, 142 neutrons
+uniform uElem[89] 8462850 8850 275 232
+# 91 Pa: 2-8-18-32-20-9-2, 140 neutrons
+uniform uElem[90] 8462850 8788 47 231
+# 92 U: 2-8-18-32-21-9-2, 146 neutrons
+uniform uElem[91] 8462850 8789 20 238
+# 93 Np: 2-8-18-32-22-9-2, 144 neutrons
+uniform uElem[92] 8462850 8790 525 237
+# 94 Pu: 2-8-18-32-24-8-2, 150 neutrons
+uniform uElem[93] 8462850 8728 687 244
+# 95 Am: 2-8-18-32-25-8-2, 148 neutrons
+uniform uElem[94] 8462850 8729 416 243
+# 96 Cm: 2-8-18-32-25-9-2, 151 neutrons
+uniform uElem[95] 8462850 8793 418 247
+# 97 Bk: 2-8-18-32-27-8-2, 150 neutrons
+uniform uElem[96] 8462850 8731 353 247
+# 98 Cf: 2-8-18-32-28-8-2, 153 neutrons
+uniform uElem[97] 8462850 8732 194 251
+# 99 Es: 2-8-18-32-29-8-2, 153 neutrons
+uniform uElem[98] 8462850 8733 612 252
+# 100 Fm: 2-8-18-32-30-8-2, 157 neutrons
+uniform uElem[99] 8462850 8734 421 257
+# 101 Md: 2-8-18-32-31-8-2, 157 neutrons
+uniform uElem[100] 8462850 8735 140 258
+# 102 No: 2-8-18-32-32-8-2, 157 neutrons
+uniform uElem[101] 8462850 8736 493 259
+# 103 Lr: 2-8-18-32-32-8-3, 163 neutrons
+uniform uElem[102] 8462850 12832 587 266
+# 104 Rf: 2-8-18-32-32-10-2, 163 neutrons
+uniform uElem[103] 8462850 8864 209 267
+# 105 Db: 2-8-18-32-32-11-2, 163 neutrons
+uniform uElem[104] 8462850 8928 67 268
+# 106 Sg: 2-8-18-32-32-12-2, 163 neutrons
+uniform uElem[105] 8462850 8992 242 269
+# 107 Bh: 2-8-18-32-32-13-2, 163 neutrons
+uniform uElem[106] 8462850 9056 257 270
+# 108 Hs: 2-8-18-32-32-14-2, 161 neutrons
+uniform uElem[107] 8462850 9120 615 269
+# 109 Mt: 2-8-18-32-32-15-2, 169 neutrons
+uniform uElem[108] 8462850 9184 652 278
+# 110 Ds: 2-8-18-32-32-16-2, 171 neutrons
+uniform uElem[109] 8462850 9248 611 281
+# 111 Rg: 2-8-18-32-32-17-2, 171 neutrons
+uniform uElem[110] 8462850 9312 241 282
+# 112 Cn: 2-8-18-32-32-18-2, 173 neutrons
+uniform uElem[111] 8462850 9376 450 285
+# 113 Nh: 2-8-18-32-32-18-3, 173 neutrons
+uniform uElem[112] 8462850 13472 269 286
+# 114 Fl: 2-8-18-32-32-18-4, 175 neutrons
+uniform uElem[113] 8462850 17568 389 289
+# 115 Mc: 2-8-18-32-32-18-5, 175 neutrons
+uniform uElem[114] 8462850 21664 108 290
+# 116 Lv: 2-8-18-32-32-18-6, 177 neutrons
+uniform uElem[115] 8462850 25760 715 293
+# 117 Ts: 2-8-18-32-32-18-7, 177 neutrons
+uniform uElem[116] 8462850 29856 627 294
+# 118 Og: 2-8-18-32-32-18-8, 176 neutrons
+uniform uElem[117] 8462850 33952 238 294
+# the label font: 5x7 pixels per glyph, digits then A-Z then a-z
+uniform uFont[0] 708142 14905
+uniform uFont[1] 135556 14468
+uniform uFont[2] 67118 32004
+uniform uFont[3] 69727 14881
+uniform uFont[4] 600258 2143
+uniform uFont[5] 64031 14881
+uniform uFont[6] 999686 14897
+uniform uFont[7] 133183 8456
+uniform uFont[8] 476718 14897
+uniform uFont[9] 509486 12353
+uniform uFont[10] 1033774 17969
+uniform uFont[11] 1001022 31281
+uniform uFont[12] 541230 14896
+uniform uFont[13] 575068 29265
+uniform uFont[14] 999967 32272
+uniform uFont[15] 999967 16912
+uniform uFont[16] 770606 15921
+uniform uFont[17] 1033777 17969
+uniform uFont[18] 135310 14468
+uniform uFont[19] 67655 12866
+uniform uFont[20] 807505 18004
+uniform uFont[21] 541200 32272
+uniform uFont[22] 710513 17969
+uniform uFont[23] 714289 17971
+uniform uFont[24] 575022 14897
+uniform uFont[25] 1001022 16912
+uniform uFont[26] 575022 13909
+uniform uFont[27] 1001022 18004
+uniform uFont[28] 475663 30753
+uniform uFont[29] 135327 4228
+uniform uFont[30] 575025 14897
+uniform uFont[31] 575025 4433
+uniform uFont[32] 706097 10933
+uniform uFont[33] 141873 17962
+uniform uFont[34] 141873 4228
+uniform uFont[35] 133183 32264
+uniform uFont[36] 47104 15919
+uniform uFont[37] 842256 31281
+uniform uFont[38] 538624 14896
+uniform uFont[39] 635937 15921
+uniform uFont[40] 571392 14879
+uniform uFont[41] 925990 8456
+uniform uFont[42] 574944 14383
+uniform uFont[43] 842256 17969
+uniform uFont[44] 143364 14468
+uniform uFont[45] 71682 12866
+uniform uFont[46] 674320 19096
+uniform uFont[47] 135308 14468
+uniform uFont[48] 714752 17973
+uniform uFont[49] 841728 17969
+uniform uFont[50] 571392 14897
+uniform uFont[51] 587776 16926
+uniform uFont[52] 635904 1071
+uniform uFont[53] 841728 16912
+uniform uFont[54] 538624 30766
+uniform uFont[55] 291080 6440
+uniform uFont[56] 574464 13937
+uniform uFont[57] 574464 4433
+uniform uFont[58] 574464 10933
+uniform uFont[59] 345088 17732
+uniform uFont[60] 574464 14383
+uniform uFont[61] 97280 32004
+# --- end of data
